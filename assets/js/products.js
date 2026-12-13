@@ -52,6 +52,7 @@
             '基本产品参数': 'specs',
             '图片路径': 'image',
             '图片说明': 'alt',
+            '详情页': 'detail',
             '排序': 'sort_order',
             '展示': 'enabled'
         };
@@ -68,6 +69,10 @@
 
     function escapeHtml(value) {
         return $('<div>').text(value || '').html();
+    }
+
+    function escapeAttr(value) {
+        return escapeHtml(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function filteredProducts() {
@@ -117,15 +122,21 @@
     function productMarkup(product) {
         var name = escapeHtml(product.model || product.name || product.id);
         var category = escapeHtml(product.specs || product.category);
-        var image = escapeHtml(product.image);
-        var alt = escapeHtml(product.alt || product.model || product.name || product.id);
+        var image = escapeAttr(product.image);
+        var alt = escapeAttr(product.alt || product.model || product.name || product.id);
+        var model = product.model || product.id;
+        var detail = /^(?:products\/silicone-tap-night-lights\/)(?:#brn-s04[1-7])?$/i.test(product.detail || '') ? escapeAttr(product.detail) : '';
+        var quote = 'index.html?product=' + encodeURIComponent(model) + '&intent=quote#Contact-section';
+        var modelLink = detail
+            ? '<a class="product-model" href="' + detail + '">' + name + '</a>'
+            : '<a class="product-model venobox" data-gall="productGallery" href="' + image + '">' + name + '</a>';
         return '<div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 product-card">' +
             '<div class="single_protfolio"><div class="prot_thumb">' +
             '<img src="' + image + '" alt="' + alt + '" loading="lazy">' +
             '<div class="prot_content em_port_content"><img class="product-hover-logo" src="assets/images/logo3.png" alt="BRESHINE">' +
             '<div class="prot_content_inner">' +
-            '<div class="porttitle_inner"><h3><a class="product-model venobox" data-gall="productGallery" href="' + image + '" title="' + name + '">' + name + '</a></h3>' +
-            '<p class="product-basic-specs"><span class="category-item-p">' + category + '</span></p></div>' +
+            '<div class="porttitle_inner"><h3>' + modelLink + '</h3>' +
+            '<p class="product-basic-specs"><span class="category-item-p">' + category + '</span></p><a class="br-card-inquiry" href="' + escapeAttr(quote) + '">Request a quote</a></div>' +
             '</div></div></div></div></div>';
     }
 
