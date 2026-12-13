@@ -31,7 +31,17 @@
          line-height: 1.45;
          width: auto;
       }
+      #br-catalog-title { scroll-margin-top: 32px; }
+      #em_load { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 0; }
+      #em_load::before, #em_load::after { display: none; }
+      #em_load > div { width: auto; max-width: none; min-width: 0; padding: 0; margin: 0; }
+      #em_load .single_protfolio { margin: 0; }
+      #em_load .br-catalog-card { display: block; background: #fff; }
+      #em_load .br-catalog-card:focus-visible { outline: 3px solid #03a9f4; outline-offset: -3px; }
+      #em_load .br-catalog-card img { display: block; width: 100%; height: auto; aspect-ratio: 19/11; object-fit: contain; }
+      #em_load .eportfolio_item .prot_content { display: none; }
       @media (max-width: 767px) {
+         #em_load { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
          main .product-area-aligned { padding-top: 32px; }
       }
    </style>
@@ -98,7 +108,7 @@
             <div class="col-lg-12">
                <div class="witr_section_title">
                   <div class="witr_section_title_inner text-center">
-                     <h3>OUR <span>PRODUCTS</span></h3>
+                     <h3 id="br-catalog-title" tabindex="-1">OUR <span>PRODUCTS</span></h3>
                      <div class="witr_image_title">
                         <img src="../assets/images/line-1.png" alt="image">
                      </div>
@@ -319,6 +329,11 @@
             </div>
          </div>
       </div>
+      <nav id="br-catalog-pagination" class="product-pagination" aria-label="Product pages" hidden>
+         <button id="br-catalog-prev" type="button">Previous</button>
+         <span id="br-catalog-page" aria-live="polite"></span>
+         <button id="br-catalog-next" type="button">Next</button>
+      </nav>
    </div>
 </main>
 <footer>
@@ -350,6 +365,6 @@
 <script src="../assets/js/venobox.min.js"></script>
 <script src="../assets/js/theme-pluginjs.js"></script>
 <script src="../assets/js/theme.js?v=20260714-9"></script>
-<script src="../assets/js/products.js?v=20261214-6"></script>
+<script src="../assets/js/catalog-gallery.js?v=1"></script>
 </body>
 </html>
