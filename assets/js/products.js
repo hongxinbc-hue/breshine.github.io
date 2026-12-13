@@ -122,18 +122,18 @@
     function productMarkup(product) {
         var name = escapeHtml(product.model || product.name || product.id);
         var category = escapeHtml(product.specs || product.category);
-        var image = escapeAttr(product.image);
+        var image = '/' + escapeAttr(product.image.replace(/^[/]+/, ''));
         var alt = escapeAttr(product.alt || product.model || product.name || product.id);
         var model = product.model || product.id;
-        var detail = /^(?:products\/silicone-tap-night-lights\/)(?:#brn-s04[1-7])?$/i.test(product.detail || '') ? escapeAttr(product.detail) : '';
-        var quote = 'index.html?product=' + encodeURIComponent(model) + '&intent=quote#Contact-section';
+        var detail = /^(?:products\/silicone-tap-night-lights\/)(?:#brn-s04[1-7])?$/i.test(product.detail || '') ? '/' + escapeAttr(product.detail) : '';
+        var quote = '/contact/?product=' + encodeURIComponent(model) + '&intent=quote';
         var modelLink = detail
             ? '<a class="product-model" href="' + detail + '">' + name + '</a>'
             : '<a class="product-model venobox" data-gall="productGallery" href="' + image + '">' + name + '</a>';
         return '<div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 product-card">' +
             '<div class="single_protfolio"><div class="prot_thumb">' +
             '<img src="' + image + '" alt="' + alt + '" loading="lazy">' +
-            '<div class="prot_content em_port_content"><img class="product-hover-logo" src="assets/images/logo3.png" alt="BRESHINE">' +
+            '<div class="prot_content em_port_content"><img class="product-hover-logo" src="/assets/images/logo3.png" alt="BRESHINE">' +
             '<div class="prot_content_inner">' +
             '<div class="porttitle_inner"><h3>' + modelLink + '</h3>' +
             '<p class="product-basic-specs"><span class="category-item-p">' + category + '</span></p><a class="br-card-inquiry" href="' + escapeAttr(quote) + '">Request a quote</a></div>' +
@@ -173,7 +173,7 @@
     }
 
     $.ajax({
-        url: 'data/products.csv',
+        url: '/data/products.csv',
         dataType: 'text',
         cache: false
     }).done(function (csv) {
