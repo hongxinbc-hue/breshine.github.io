@@ -4,9 +4,7 @@
     var products = [];
     var activeCategory = 'ALL PRODUCTS';
     var $grid = $('#em_load');
-    var pageSize = 12;
-    var page = 1;
-    var $pagination = $('#br-catalog-pagination');
+    var displayLimit = 12;
 
     function parseCsv(text) {
         var rows = [];
@@ -120,24 +118,9 @@
 
     function render() {
         if ($grid.data('isotope')) $grid.isotope('destroy');
-        var matches = filteredProducts();
-        var total = Math.max(1, Math.ceil(matches.length / pageSize));
-        page = Math.min(total, Math.max(1, page));
-        var offset = (page - 1) * pageSize;
-        $grid.html(matches.slice(offset, offset + pageSize).map(productMarkup).join(''));
+        $grid.html(filteredProducts().slice(0, displayLimit).map(productMarkup).join(''));
         if ($.fn.venobox) $grid.find('.venobox').venobox();
-        $pagination.prop('hidden', total <= 1);
-        $('#br-catalog-prev').prop('disabled', page === 1);
-        $('#br-catalog-next').prop('disabled', page === total);
-        $('#br-catalog-page').text('Page ' + page + ' of ' + total);
     }
-
-    $pagination.on('click', 'button', function () {
-        page += this.id === 'br-catalog-next' ? 1 : -1;
-        render();
-        document.getElementById('br-catalog-title').focus({preventScroll:true});
-        document.getElementById('br-catalog-title').scrollIntoView({block:'start'});
-    });
 
     function bindStaticProductTabs() {
         $('.filter_menu li').off('click').on('click', function () {
@@ -166,7 +149,6 @@
             $('.filter_menu li').removeClass('current_menu_item').attr('aria-pressed', 'false');
             $(this).addClass('current_menu_item').attr('aria-pressed', 'true');
             activeCategory = $(this).data('category');
-            page = 1;
             render();
         });
         $('#filter li').on('keydown', function (event) {
