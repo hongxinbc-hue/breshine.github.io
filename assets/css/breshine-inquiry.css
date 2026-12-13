@@ -188,3 +188,16 @@ button,input,select,textarea { font-family:inherit; }
   width:13px;
   height:13px;
 }
+
+/* Make the product photo and copy feel balanced in a one-screen desktop hero. */
+@media(min-width:1024px) {
+  .br-simple-home .br-home-grid { grid-template-columns:1fr 1fr; gap:clamp(24px,3.15vw,56px); }
+  .br-simple-home .br-home-photo { max-width:clamp(210px,45vh,460px); justify-self:end; }
+  .br-simple-home .br-home-hero h1 { max-width:14ch; font-size:clamp(2.05rem,5.3vh,3.45rem); }
+  .br-simple-home .br-home-copy p:not(.br-kicker) { max-width:38ch; font-size:clamp(.97rem,1.85vh,1.1rem); }
+}
+
+@media(min-width:1024px) {
+  body:has(> main > .br-contact-page) { display:flex; flex-direction:column; min-height:100vh; }
+  body:has(> main > .br-contact-page) > main { flex:1 0 auto; display:grid; align-items:center; }
+}
