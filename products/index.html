@@ -53,24 +53,14 @@
       #product-section:empty { display: none; }
       #em_load .product-card, #em_load .product-card .single_protfolio { position: relative; overflow: visible; }
       #em_load .br-catalog-card img { pointer-events: none; }
-      @media (min-width: 992px) and (min-height: 720px) and (hover: hover) and (pointer: fine) {
-         #em_load .product-card { --zoom-x: center; --zoom-y: center; }
-         #em_load .product-card:nth-child(3n+1) { --zoom-x: left; }
-         #em_load .product-card:nth-child(3n) { --zoom-x: right; }
-         #em_load .product-card:nth-child(-n+3) { --zoom-y: top; }
-         #em_load .product-card:nth-child(n+7) { --zoom-y: bottom; }
-         #em_load .product-card:hover { z-index: 4; }
-         #em_load .br-catalog-card img {
-            transform-origin: var(--zoom-x) var(--zoom-y);
-            transition: transform 180ms ease, filter 180ms ease;
-         }
-         #em_load .br-catalog-card:hover img {
-            transform: scale(2);
-            filter: drop-shadow(0 8px 14px #0f172a42);
-         }
+      .br-zoom-preview {
+         position: fixed; z-index: 1000; inset: 0;
+         display: grid; place-items: center; pointer-events: none;
       }
-      @media (prefers-reduced-motion: reduce) {
-         #em_load .br-catalog-card img { transition: none; }
+      .br-zoom-preview[hidden] { display: none; }
+      .br-zoom-preview img {
+         object-fit: contain;
+         filter: drop-shadow(0 12px 24px #0f172a66);
       }
       @media (min-width: 992px) and (min-height: 720px) {
          body.br-catalog-page { display: flex; flex-direction: column; height: 100dvh; }
@@ -425,5 +415,39 @@
 <script src="../assets/js/theme-pluginjs.js"></script>
 <script src="../assets/js/theme.js?v=20260714-9"></script>
 <script src="../assets/js/catalog-gallery-v4.js"></script>
+<div class="br-zoom-preview" hidden aria-hidden="true"><img alt=""></div>
+<script>
+(function () {
+   'use strict';
+   var grid = document.getElementById('em_load');
+   var preview = document.querySelector('.br-zoom-preview');
+   var image = preview.querySelector('img');
+   var canZoom = matchMedia('(min-width: 992px) and (min-height: 720px) and (hover: hover) and (pointer: fine)');
+   var active = null;
+   function card(target) { return target instanceof Element ? target.closest('.br-catalog-card') : null; }
+   function closePreview() { active = null; preview.hidden = true; }
+   grid.addEventListener('pointerover', function (event) {
+      var link = card(event.target);
+      if (!canZoom.matches || event.pointerType !== 'mouse' || !link || link === active) return;
+      var original = link.querySelector('img');
+      var size = original.getBoundingClientRect();
+      var scale = Math.min(2, innerWidth * 0.94 / size.width, innerHeight * 0.9 / size.height);
+      var src = original.currentSrc || original.src;
+      if (!src || !isFinite(scale) || !size.width || !size.height) return;
+      active = link;
+      image.src = src;
+      image.style.width = size.width * scale + 'px';
+      image.style.height = size.height * scale + 'px';
+      preview.hidden = false;
+   });
+   grid.addEventListener('pointerout', function (event) {
+      if (active && card(event.target) === active && card(event.relatedTarget) !== active) closePreview();
+   });
+   document.getElementById('filter').addEventListener('click', closePreview);
+   document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closePreview(); });
+   window.addEventListener('blur', closePreview);
+   window.addEventListener('resize', closePreview);
+}());
+</script>
 </body>
 </html>
