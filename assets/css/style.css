@@ -39,7 +39,7 @@ a:hover {
     color: #03a9f4;
 }
 body {
-	font-family: 'Open Sans',sans-serif;
+	font-family:var(--br-font, system-ui);
 	font-weight: 400;
 	font-size: 14px;
 	line-height: 1.6;
@@ -49,7 +49,7 @@ body {
      font-style: normal;
 }
 h1, h1 a, h2, h2 a, h3, h3 a, h4, h4 a, h5, h5 a, h6, h6 a {
-    font-family: Montserrat,sans-serif;
+    font-family:var(--br-font, system-ui);
     font-style: normal;
     line-height: 1.2;
     font-weight: 600;
@@ -141,7 +141,7 @@ h1, h1 a, h2, h2 a, h3, h3 a, h4, h4 a, h5, h5 a, h6, h6 a {
 }
 span.divider_text {
     color: #03a9f4;
-    font-family: "Barlow Semi Condensed", Sans-serif;
+    font-family:var(--br-font, system-ui);
     font-size: 17px;
     font-weight: 700;
     margin: 0 10px;
@@ -387,7 +387,7 @@ span.divider_text {
     font-size: 14px;
     font-weight: 600;
     color: #272727;
-    font-family: 'Open Sans',sans-serif;
+    font-family:var(--br-font, system-ui);
     text-transform: uppercase;
 }
 .hmenu_box_style.hbg2 .trading_menu>ul>li>a {
@@ -516,7 +516,7 @@ span.divider_text {
     color: #272727;
     visibility: inherit !important;
     padding: 4px 0;
-    font-family: 'Open Sans',sans-serif;
+    font-family:var(--br-font, system-ui);
     text-transform: uppercase;
 }
 .trading_menu ul .sub-menu li:before {
@@ -1885,7 +1885,7 @@ span.witr_list_text {
 }
 .all_counter_color h4, .all_counter_color h1 {
     color: #fff;
-    font-family: "DM Sans", Sans-serif;
+    font-family:var(--br-font, system-ui);
     font-size: 18px;
     text-transform: uppercase;
     margin: 7px 0 0 0;
@@ -2850,7 +2850,7 @@ ul.page-numbers a.page-numbers {
     padding: 98px 0 85px 0;
 }
 .tr_faq_area .witr_ac_style {
-    font-family: "Roboto", Sans-serif;
+    font-family:var(--br-font, system-ui);
 }
 .tr_faq_area .witr_section_title {
     margin-bottom: 20px;
@@ -3225,7 +3225,7 @@ ul.page-numbers a.page-numbers {
 }
 .all_color_team span {
     color: #017E84;
-    font-family: "IBM Plex Sans", Sans-serif;
+    font-family:var(--br-font, system-ui);
     font-size: 16px;
     font-weight: 400;
 }
@@ -3317,7 +3317,7 @@ ul.page-numbers a.page-numbers {
     font-size: 20px;
     transition: all .6s ease-in-out;
     color: #017E84;
-    font-family: "IBM Plex Sans", Sans-serif;
+    font-family:var(--br-font, system-ui);
     font-size: 16px;
     font-weight: 400;
 }

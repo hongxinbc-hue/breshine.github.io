@@ -56,7 +56,7 @@ $(function() {
 			$(formMessages).text(message);
 		})
 		.always(function() {
-			submitButton.prop('disabled', false).text('Send Message');
+			submitButton.prop('disabled', false).text('Send Inquiry');
 		});
 	});
 
