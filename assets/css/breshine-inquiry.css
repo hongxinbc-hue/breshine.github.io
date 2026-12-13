@@ -125,3 +125,16 @@ button,input,select,textarea { font-family:inherit; }
 .catalog-mobile-contact { display:inline-block; padding:9px 14px; color:#272727; font-size:14px; font-weight:600; text-transform:uppercase; }
 .br-contact-page h1 { font-size:clamp(2rem,4.1vw,2.65rem); line-height:1.16; font-weight:750; margin:0; }
 .br-contact-page h1 span { color:#03a9f4; }
+
+.br-home-collections { padding:clamp(25px,4.1vw,55px) 0; background:#f7f9f6; color:var(--br-ink); }
+.br-home-collections h2 { font-size:clamp(1.45rem,2.8vw,2.15rem); margin:0 0 .35rem; }
+.br-collections-intro a,.br-home-series-quote { color:#174b3b; text-decoration:underline; text-underline-offset:.2em; }
+#br-home-collections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
+.br-home-series { padding:.9rem; background:white; border:1px solid var(--br-line); border-radius:.65rem; }
+.br-home-series h3 { margin:0 0 .7rem; font-size:1.12rem; }
+.br-home-series-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.br-home-series-card { display:grid; align-content:start; gap:.35rem; min-width:0; padding:.42rem; border-radius:.4rem; background:#f3f6f3; }
+.br-home-series-card img { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:white; border-radius:.25rem; }
+.br-home-series-model { color:var(--br-ink); font-weight:750; overflow-wrap:anywhere; }
+.br-home-series-quote { font-size:.84rem; }
+@media(max-width:640px){#br-home-collections{grid-template-columns:1fr}}
