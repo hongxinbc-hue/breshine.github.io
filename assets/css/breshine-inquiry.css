@@ -201,3 +201,15 @@ button,input,select,textarea { font-family:inherit; }
   body:has(> main > .br-contact-page) { display:flex; flex-direction:column; min-height:100vh; }
   body:has(> main > .br-contact-page) > main { flex:1 0 auto; display:grid; align-items:center; }
 }
+
+/* The Products text links to the catalogue; its neighbouring chevron expands series. */
+.catalog-link-group { position:relative; display:inline-flex; align-items:center; color:#272727; font:600 14px var(--br-font); }
+.catalog-link-group .catalog-main-link { display:block; color:inherit; margin:18px 0 18px 10px; text-transform:uppercase; }
+.catalog-link-group .catalog-menu { position:static; color:inherit; }
+.catalog-link-group .catalog-menu > summary { margin:0 10px 0 0; min-width:24px; min-height:28px; display:grid; place-items:center; }
+.catalog-link-group .catalog-menu > summary::after { margin-left:0; }
+.catalog-link-group .catalog-main-link:hover,.catalog-link-group summary:hover { color:#03a9f4; }
+.trading_nav_area.prefix .catalog-link-group,.hbg2 .catalog-link-group { color:#fff; }
+.catalog-link-group .catalog-options { top:100%; }
+.catalog-mobile .catalog-main-link { margin:0; padding:9px 2px 9px 14px; }
+.catalog-mobile .catalog-link-group .catalog-menu > summary { padding:0; margin:0; }
