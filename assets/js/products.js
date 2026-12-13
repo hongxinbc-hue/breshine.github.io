@@ -89,7 +89,10 @@
         });
 
         var hasNewProducts = products.some(function (p) { return p.id && p.image && p.is_new === '1' && (!p.enabled || p.enabled === '1'); });
-        activeCategory = 'ALL PRODUCTS';
+        var requested = new URLSearchParams(window.location.search).get('category');
+        var selectedCategory = requested === 'camping-light' ? 'CAMPING LIGHT' :
+            requested === 'night-lamp' ? 'NIGHT LIGHT' : '';
+        activeCategory = categories.indexOf(selectedCategory) >= 0 ? selectedCategory : 'ALL PRODUCTS';
 
         var $tabs = $('#filter').empty();
         var tabNames = (hasNewProducts ? ['ALL PRODUCTS', 'NEW RELEASE'] : ['ALL PRODUCTS']).concat(categories);
