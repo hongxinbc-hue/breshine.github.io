@@ -212,6 +212,11 @@ button,input,select,textarea { font-family:inherit; }
 .catalog-link-group .catalog-menu { position:static; color:inherit; }
 .catalog-link-group .catalog-menu > summary { margin:0 10px 0 0; min-width:24px; min-height:28px; display:grid; place-items:center; }
 .catalog-link-group .catalog-menu > summary::after { margin-left:0; }
+.trading_menu .catalog-link-group > .catalog-main-link {
+  font:600 14px/1.6 var(--br-font, system-ui);
+  text-transform:uppercase;
+}
+.catalog-mobile .catalog-link-group > .catalog-main-link { font-weight:600; }
 .catalog-link-group .catalog-main-link:hover,.catalog-link-group summary:hover { color:#03a9f4; }
 .trading_nav_area.prefix .catalog-link-group,.hbg2 .catalog-link-group { color:#fff; }
 .catalog-link-group .catalog-options { top:100%; }
