@@ -138,3 +138,40 @@ button,input,select,textarea { font-family:inherit; }
 .br-home-series-model { color:var(--br-ink); font-weight:750; overflow-wrap:anywhere; }
 .br-home-series-quote { font-size:.84rem; }
 @media(max-width:640px){#br-home-collections{grid-template-columns:1fr}}
+
+/* Compact desktop landing and contact pages; narrow and zoomed pages still scroll. */
+@media(min-width:1024px) {
+  .br-home-hero { padding:clamp(8px,1.5vh,32px) 0; }
+  .br-home-hero h1 { font-size:clamp(2.05rem,5vh,3.35rem); margin-bottom:.55rem; }
+  .br-home-copy p:not(.br-kicker) { font-size:.97rem; line-height:1.38; margin-bottom:.4rem; }
+  .br-home-copy .br-kicker { margin-bottom:.22rem; }
+  .br-home-copy .br-actions { margin:.3rem 0; }
+  .br-home-photo { max-width:clamp(185px,29vh,365px); justify-self:center; }
+  .br-feature { padding:clamp(7px,1.15vh,18px) 0; }
+  .br-feature .br-kicker { margin-bottom:.2rem; }
+  .br-feature p:not(.br-kicker) { line-height:1.4; }
+  .br-feature h2 { font-size:clamp(1.25rem,2.7vh,1.65rem); }
+  .br-home-collections { padding:clamp(6px,1.15vh,18px) 0; }
+  .br-home-collections h2 { display:inline-block; margin:0 1rem .55rem 0; font-size:1.3rem; }
+  .br-collections-intro { display:inline-block; margin:0 0 .55rem; }
+  #br-home-collections { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; }
+  .br-home-series { padding:.35rem; }
+  .br-home-series h3 { font-size:.97rem; margin-bottom:.35rem; }
+  .br-home-series-cards { gap:.35rem; }
+  .br-home-series-card { padding:.24rem; gap:.18rem; }
+  .br-home-series-card img { width:100%; height:clamp(44px,7.1vh,104px); }
+  .br-home-series-model { font-size:.82rem; }
+  .br-home-series-quote { font-size:.75rem; }
+  .br-contact-page { padding:clamp(12px,2.1vh,30px) 0; }
+  .br-contact-page .witr_section_title { margin-bottom:12px; }
+  .br-contact-page .witr_section_title_inner { margin-bottom:0; }
+  .br-contact-page .witr_section_title_inner p { margin:.35rem auto .7rem; }
+  .br-contact-page .apartment_area { padding:clamp(12px,2.4vh,28px) 26px; }
+  .br-contact-page .br-contact-links { margin-bottom:.45rem; }
+  .br-contact-page .br-form-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem 1rem; }
+  .br-contact-page .br-form label { margin:.3rem 0 .15rem; line-height:1.35; }
+  .br-contact-page .br-form input:not([type=hidden]),.br-contact-page .br-form select,.br-contact-page .br-form textarea { margin-bottom:.35rem; }
+  .br-contact-page .br-form textarea { min-height:64px; height:clamp(64px,9vh,95px); }
+  .br-contact-page .form-messege:empty { display:none; }
+  body:has(.br-home-collections,.br-contact-page) .footer-bottom { padding:9px 0; }
+}
