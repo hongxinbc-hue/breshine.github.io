@@ -117,3 +117,11 @@ button,input,select,textarea { font-family:inherit; }
 .br-footer-grid { row-gap:0; }
 .br-footer-grid .br-footer-company-name,.br-footer-address,.br-footer-contact,.br-footer-copyright { line-height:1.22; }
 .br-footer-social a { min-height:24px; }
+
+/* Match the adjacent nav links on dark sticky headers. */
+.trading_nav_area.prefix .catalog-menu > summary,
+.hbg2 .catalog-menu > summary { color:#fff; }
+
+.catalog-mobile-contact { display:inline-block; padding:9px 14px; color:#272727; font-size:14px; font-weight:600; text-transform:uppercase; }
+.br-contact-page h1 { font-size:clamp(2rem,4.1vw,2.65rem); line-height:1.16; font-weight:750; margin:0; }
+.br-contact-page h1 span { color:#03a9f4; }
