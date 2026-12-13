@@ -110,6 +110,10 @@
   .br-footer-grid .br-footer-address,.br-footer-grid .br-footer-contact,.br-footer-grid .br-footer-copyright { font-size:12px; }
 }
 .br-footer-social a svg { width:18px; height:18px; }
+@media (min-width:801px) {
+  .br-footer-grid .br-footer-company-name { font-size:14px; }
+  .br-footer-grid .br-footer-address,.br-footer-grid .br-footer-contact { font-size:11px; }
+}
 
 /* Text only. Theme icon fonts remain unchanged. */
 html,body { font-family:var(--br-font); }
