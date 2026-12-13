@@ -68,7 +68,7 @@
 
 /* Product catalog navigation */
 .catalog-menu { position:relative; color:#272727; font:600 14px var(--br-font); text-align:left; }
-.catalog-menu summary { margin:18px 10px; display:list-item; cursor:pointer; text-transform:uppercase; }
+.catalog-menu summary { margin:18px 10px; display:block; cursor:pointer; text-transform:uppercase; }
 .catalog-menu .catalog-options { position:absolute; top:100%; left:0; z-index:50; min-width:205px; padding:8px; margin:0; list-style:none; text-align:left; background:white; box-shadow:0 4px 18px #0002; }
 .catalog-options a { display:block; padding:10px; color:#1f4239; white-space:nowrap; }
 .catalog-options a:hover, .catalog-options a:focus-visible { background:#f0f4f2; }
@@ -174,4 +174,17 @@ button,input,select,textarea { font-family:inherit; }
   .br-contact-page .br-form textarea { min-height:64px; height:clamp(64px,9vh,95px); }
   .br-contact-page .form-messege:empty { display:none; }
   body:has(.br-home-collections,.br-contact-page) .footer-bottom { padding:9px 0; }
+}
+
+/* Same trailing chevron as HOME and CONTACT; keep the native disclosure control. */
+.catalog-menu > summary::-webkit-details-marker { display:none; }
+.catalog-menu > summary::after {
+  margin-left:5px;
+  content:"\eac8";
+  font-family:IcoFont!important;
+  opacity:1;
+  font-size:13px;
+  font-weight:600;
+  width:13px;
+  height:13px;
 }
