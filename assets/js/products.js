@@ -172,12 +172,99 @@
         });
     }
 
+    function renderHomeCollections() {
+        var container = document.getElementById('br-home-collections');
+        if (!container) return;
+        var eligible = products.filter(function (p) {
+            return p.id && p.image && (!p.enabled || p.enabled === '1') &&
+                /^(assets|data)\/[A-Za-z0-9_./()#% -]+$/i.test(p.image) && !p.image.includes('..');
+        });
+        var series = [
+            { name: 'Camping Lights', category: 'CAMPING LIGHT' },
+            { name: 'Night Lights', category: 'NIGHT LIGHT' },
+            { name: 'Silicone Tap Night Lights', category: 'NIGHT LIGHT', tap: true },
+            { name: 'Ceiling Lights', category: 'CEILING LIGHT' }
+        ].map(function (g) {
+            g.items = eligible.filter(function (p) {
+                return p.category === g.category && /^BRN-S04[1-7]$/i.test(p.id) === !!g.tap;
+            });
+            return g;
+        }).filter(function (g) { return g.items.length; });
+
+        var quarter = 15 * 60 * 1000;
+        var rotators = series.filter(function (g) { return g.items.length > 2; });
+        var sections = series.map(function (g) {
+            var section = document.createElement('section');
+            section.className = 'br-home-series';
+            var heading = document.createElement('h3');
+            heading.textContent = g.name;
+            var cards = document.createElement('div');
+            cards.className = 'br-home-series-cards';
+            section.append(heading, cards);
+            container.appendChild(section);
+            return cards;
+        });
+
+        function draw(updateSlot) {
+            series.forEach(function (g, i) {
+                var n = g.items.length;
+                var ri = rotators.indexOf(g);
+                var ticks = ri < 0 ? 0 : Math.floor((updateSlot + rotators.length - 1 - ri) / rotators.length);
+                var indexes = n <= 2 ? g.items.map(function (_, j) { return j; }) :
+                    (ticks % 2 ? [ticks + 1, ticks] : [ticks, ticks + 1]).map(function (j) { return j % n; });
+                var grid = sections[i];
+                indexes.forEach(function (j, k) {
+                    var p = g.items[j];
+                    if (grid.children[k] && grid.children[k].dataset.model === p.id) return;
+                    var card = document.createElement('article');
+                    card.className = 'br-home-series-card';
+                    card.dataset.model = p.id;
+                    var href = g.tap && /^BRN-S04[1-7]$/i.test(p.id) ?
+                        '/products/silicone-tap-night-lights/#' + p.id.toLowerCase() : '/products/';
+                    var imageLink = document.createElement('a');
+                    imageLink.href = href;
+                    var img = document.createElement('img');
+                    img.src = '/' + p.image;
+                    img.alt = p.alt || p.model || p.id;
+                    img.loading = 'lazy';
+                    imageLink.appendChild(img);
+                    var model = document.createElement('a');
+                    model.className = 'br-home-series-model';
+                    model.href = href;
+                    model.textContent = p.model || p.id;
+                    var quote = document.createElement('a');
+                    quote.className = 'br-home-series-quote';
+                    quote.href = '/contact/?product=' + encodeURIComponent(p.model || p.id) + '&intent=quote';
+                    quote.textContent = 'Request a quote';
+                    quote.setAttribute('aria-label', 'Request a quote for ' + (p.model || p.id));
+                    card.append(imageLink, model, quote);
+                    if (grid.children[k]) grid.replaceChild(card, grid.children[k]);
+                    else grid.appendChild(card);
+                });
+            });
+        }
+
+        var timer;
+        function refresh() {
+            window.clearTimeout(timer);
+            var now = Date.now();
+            draw(Math.floor(now / quarter));
+            if (rotators.length) timer = window.setTimeout(refresh, quarter - (now % quarter) + 30);
+        }
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) refresh();
+        });
+        refresh();
+    }
+
     $.ajax({
         url: '/data/products.csv',
         dataType: 'text',
         cache: false
     }).done(function (csv) {
         products = parseCsv(csv.replace(/^\uFEFF/, ''));
+        renderHomeCollections();
+        if (!$grid.length) return;
         selectRandomNewReleases();
         buildCategoryTabs();
         $('.filter_menu li').off('click').on('click', function () {
