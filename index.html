@@ -22,9 +22,16 @@
    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=20261214-fonts">
    <link rel="stylesheet" type="text/css" href="assets/css/responsive.css?v=20260714-2">
    <link rel="stylesheet" href="assets/css/breshine-inquiry.css?v=10">
+<style>
+   @media(min-width:1024px) {
+      body.br-simple-home{display:flex;flex-direction:column;min-height:100vh}
+      .br-simple-home .br-home-hero{flex:1 0 auto;display:grid;align-items:center}
+      .br-simple-home .footer-bottom{padding:12px 0}
+   }
+   </style>
 </head>
 
-<body>
+<body class="br-simple-home">
 
    <!-- top Menu area -------->
    <!-- #BeginLibraryItem "/Library/header.lbi" -->
@@ -101,14 +108,6 @@
       <a class="br-btn br-primary" href="products/silicone-tap-night-lights/">Compare the 7 Designs</a>
    </div></section>
    <!-- service area -->
-   <section class="br-home-collections" aria-labelledby="br-home-collections-title">
-      <div class="br-wrap">
-         <h2 id="br-home-collections-title">Explore our lighting collections</h2>
-         <p class="br-collections-intro"><a href="products/">See the full Product Catalog</a></p>
-         <div id="br-home-collections"></div>
-      </div>
-   </section>
-
    <!-- footer area --><!-- #BeginLibraryItem "/Library/footer area.lbi" -->
    <div class="witrfm_area">
       <div class="footer-bottom">
@@ -139,7 +138,6 @@
    <script src="assets/js/theme-pluginjs.js"></script>
 
    <script src="assets/js/theme.js?v=20260714-9"></script>
-   <script src="assets/js/products.js?v=20261214-4"></script>
 
 
 <script>
