@@ -24,7 +24,14 @@
    .br-about .br-home-copy p:not(.br-kicker) { max-width: 55ch; }
    .br-about .br-home-photo { max-width: min(100%,420px); align-self: center; }
    .br-about .br-home-photo img { width: 100%; height: auto; border-radius: 8px; }
-   .br-about .br-about-name { font-weight: 700; }
+   .br-about .br-home-copy p.br-about-name {
+      font-weight: 700;
+      font-size: calc(clamp(1rem, 1.55vw, 1.15rem) + 2px);
+   }
+   .br-about .br-home-copy p:not(.br-kicker):not(.br-about-name) { text-transform: capitalize; }
+   @media (min-width:1024px) {
+      .br-simple-home.br-about .br-home-copy p.br-about-name { font-size: calc(clamp(.97rem, 1.85vh, 1.1rem) + 2px); }
+   }
    @media(min-width:1024px) {
       body.br-simple-home{display:flex;flex-direction:column;min-height:100vh}
       .br-simple-home .br-home-hero{flex:1 0 auto;display:grid;align-items:center}
@@ -133,7 +140,7 @@
          <div class="br-home-copy">
             <p class="br-kicker">BRESHINE &nbsp; / &nbsp; NINGBO, CHINA</p>
             <h1 id="br-about-title">About Us</h1>
-            <p class="br-about-name">Ningbo Breshine Electronics Co., Ltd.</p>
+            <p class="br-about-name">NINGBO BRESHINE ELECTRONICS CO., LTD.</p>
             <p>Based in Ningbo, China, BRESHINE develops and produces lighting and electronic products. Our engineering team takes products from design and R&amp;D through to production, with a focus on energy-efficient lighting, solar applications, and smart controls.</p>
             <p>Our range includes LED lighting for homes and outdoor use, decorative and seasonal lights, solar lights, and portable power products.</p>
             <p>We welcome visits and new partnerships. Get in touch to discuss product specifications, samples, or a quote.</p>
