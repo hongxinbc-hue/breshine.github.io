@@ -46,7 +46,7 @@
       #em_load::before, #em_load::after { display: none; }
       #em_load > div { width: auto; max-width: none; min-width: 0; padding: 0; margin: 0; }
       #em_load .single_protfolio { margin: 0; }
-      #em_load .br-catalog-card { display: block; background: #fff; }
+      #em_load .br-catalog-card { display: block; width:100%; border:0; padding:0; cursor:zoom-in; background: #fff; }
       #em_load .br-catalog-card:focus-visible { outline: 3px solid #03a9f4; outline-offset: -3px; }
       #em_load .br-catalog-card > img { display: block; width: 100%; height: auto; aspect-ratio: 19/11; object-fit: contain; }
       #em_load .eportfolio_item .prot_content { display: none; }
@@ -59,30 +59,28 @@
       .product-area-aligned .witr_section_title { margin-bottom: 10px; }
       .product-area-aligned .witr_image_title { margin-bottom: 2px; }
       #br-catalog-title { font-size: clamp(28px, 4.1vh, 38px); line-height: 1.12; }
-      #em_load .product-card, #em_load .product-card .single_protfolio { position: relative; overflow: visible; }
+      #em_load .product-card, #em_load .single_protfolio { position: relative; overflow: visible; }
       #em_load .br-catalog-card > img { pointer-events: none; }
-      .br-zoom-preview {
-         position: fixed; z-index: 1000; inset: 0;
-         display: grid; place-items: center; pointer-events: none;
-      }
-      .br-zoom-preview[hidden] { display: none; }
-      #em_load .br-catalog-card, .br-zoom-image { position: relative; }
+      .br-zoom-preview { border:0; padding:0; margin:auto; overflow:visible; max-width:94vw; max-height:90dvh; background:transparent; }
+      .br-zoom-preview:not([open]) { display:none; }
+      .br-zoom-preview::backdrop { background:#111b18b0; }
+      #em_load .br-catalog-card, .br-zoom-image { position:relative; }
       .br-card-brand,.br-card-model {
-         position: absolute; right: 7px; padding: 3px 5px; border-radius: 3px;
-         background: #192321db; color: #fff; line-height: 1; pointer-events: none;
+         position:absolute; right:7px; padding:3px 5px; border-radius:3px;
+         background:#192321eb; color:#fff; line-height:1; z-index:1;
       }
-      .br-card-brand { top: 7px; }
-      #em_load .br-card-brand img,.br-card-brand img { display: block; width: clamp(36px, 4.4vw, 65px); height: auto; }
-      .br-card-model { bottom: 7px; font-size: clamp(9px, 1.1vw, 13px); font-weight: 750; letter-spacing: .035em; }
-      .br-zoom-image .br-card-brand,.br-zoom-image .br-card-model { right: 13px; padding: 5px 7px; }
-      .br-zoom-image .br-card-brand { top: 13px; }
-      .br-zoom-image .br-card-model { bottom: 13px; font-size: 18px; }
-      .br-zoom-image .br-card-brand img { width: 88px; }
-      .br-zoom-image > img {
-         display:block;
-         object-fit: contain;
-         filter: drop-shadow(0 12px 24px #0f172a66);
-      }
+      .br-card-brand { top:7px; pointer-events:none; }
+      #em_load .br-card-brand img,.br-card-brand img { display:block; width:clamp(36px,4.4vw,65px); height:auto; }
+      .br-card-model { bottom:7px; font-size:clamp(11px,1.1vw,13px); font-weight:750; letter-spacing:.035em; }
+      a.br-card-model:hover,a.br-card-model:focus-visible { color:#fff; background:#245b47; text-decoration:underline; outline:2px solid #fff; }
+      .br-model-unlinked { pointer-events:none; }
+      .br-zoom-image .br-card-brand,.br-zoom-image .br-card-model { right:13px; padding:6px 8px; }
+      .br-zoom-image .br-card-brand { top:13px; }
+      .br-zoom-image .br-card-model { bottom:13px; font-size:18px; }
+      .br-zoom-image .br-card-brand img { width:88px; }
+      .br-zoom-image > img { display:block; max-width:94vw; max-height:88dvh; background:#fff; object-fit:contain; border-radius:5px; }
+      .br-zoom-close { position:absolute; z-index:2; top:8px; left:8px; width:34px; height:34px; padding:0; border:0; border-radius:5px; background:#192321; color:#fff; font-size:24px; cursor:pointer; }
+      .br-zoom-preview [hidden] { display:none; }
       @media (min-width: 992px) and (min-height: 720px) {
          body.br-catalog-page { display: flex; flex-direction: column; height: 100dvh; }
          .br-catalog-page > header, .br-catalog-page > footer { flex: 0 0 auto; }
@@ -244,28 +242,28 @@
                <div class="pstyle2">
                   <div class="row portfolio_active" id="em_load">
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release CAMPING-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/RH38MINI.png" data-gall="productGallery"><img src="/data/images/RH38MINI.png" alt="BRESHINE RH38MINI" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">RH38MINI</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge RH38MINI photo"><img src="/data/images/RH38MINI.png" alt="BRESHINE RH38MINI" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/rh38mini.html" aria-label="View RH38MINI details">RH38MINI</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release CAMPING-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/RHG3.png" data-gall="productGallery"><img src="/data/images/RHG3.png" alt="BRESHINE RHG3" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">RHG3</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge RHG3 photo"><img src="/data/images/RHG3.png" alt="BRESHINE RHG3" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/rhg3.html" aria-label="View RHG3 details">RHG3</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release CAMPING-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/RHE3S.png" data-gall="productGallery"><img src="/data/images/RHE3S.png" alt="BRESHINE RHE3S" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">RHE3S</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge RHE3S photo"><img src="/data/images/RHE3S.png" alt="BRESHINE RHE3S" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/rhe3s.html" aria-label="View RHE3S details">RHE3S</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release CAMPING-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/RHC3PRO.png" data-gall="productGallery"><img src="/data/images/RHC3PRO.png" alt="BRESHINE RHC3PRO" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">RHC3PRO</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge RHC3PRO photo"><img src="/data/images/RHC3PRO.png" alt="BRESHINE RHC3PRO" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/rhc3pro.html" aria-label="View RHC3PRO details">RHC3PRO</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release NIGHT-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/BRN203.png" data-gall="productGallery"><img src="/data/images/BRN203.png" alt="BRESHINE BRN203" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">BRN203</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge BRN203 photo"><img src="/data/images/BRN203.png" alt="BRESHINE BRN203" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/brn203.html" aria-label="View BRN203 details">BRN203</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release NIGHT-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/BRN102.png" data-gall="productGallery"><img src="/data/images/BRN102.png" alt="BRESHINE BRN102" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">BRN102</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge BRN102 photo"><img src="/data/images/BRN102.png" alt="BRESHINE BRN102" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/brn102.html" aria-label="View BRN102 details">BRN102</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release NIGHT-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/BRN609.png" data-gall="productGallery"><img src="/data/images/BRN609.png" alt="BRESHINE BRN609" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">BRN609</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge BRN609 photo"><img src="/data/images/BRN609.png" alt="BRESHINE BRN609" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/brn609.html" aria-label="View BRN609 details">BRN609</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release NIGHT-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/BRN607.png" data-gall="productGallery"><img src="/data/images/BRN607.png" alt="BRESHINE BRN607" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">BRN607</span></a></div>
+                        <div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge BRN607 photo"><img src="/data/images/BRN607.png" alt="BRESHINE BRN607" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span></button><a class="br-card-model" href="/products/brn607.html" aria-label="View BRN607 details">BRN607</a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release NIGHT-LIGHT">
                         <div class="single_protfolio"><a class="br-catalog-card" href="/products/brn-s042/"><img src="/assets/images/silicone-tap-lights/brn-s042-bedside.webp" alt="BRESHINE BRN-S042 mushroom night light in a warm bedside scene" loading="lazy"><span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model" aria-hidden="true">BRN-S042</span></a></div>
@@ -303,44 +301,52 @@
    </div>
    </footer>
 <script src="../assets/js/jquery-3.5.1.min.js"></script>
-<script src="../assets/js/venobox.min.js"></script>
 <script src="../assets/js/theme-pluginjs.js"></script>
 <script src="../assets/js/theme.js?v=20261214-imageguard"></script>
-<script src="../assets/js/catalog-gallery-v8.js"></script>
-<div class="br-zoom-preview" hidden aria-hidden="true"><div class="br-zoom-image"><img alt=""><span class="br-card-brand"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model"></span></div></div>
+<script src="../assets/js/catalog-gallery-v9.js"></script>
+<dialog class="br-zoom-preview" aria-label="Enlarged product photo">
+   <div class="br-zoom-image">
+      <form method="dialog"><button class="br-zoom-close" type="submit" aria-label="Close preview" autofocus>&times;</button></form>
+      <img alt="" draggable="false">
+      <span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span>
+      <a class="br-card-model"></a><span class="br-card-model br-model-unlinked" hidden></span>
+   </div>
+</dialog>
 <script>
 (function () {
    'use strict';
    var grid = document.getElementById('em_load');
    var preview = document.querySelector('.br-zoom-preview');
    var image = preview.querySelector('.br-zoom-image > img');
-   var caption = preview.querySelector('.br-card-model');
-   var canZoom = matchMedia('(min-width: 992px) and (min-height: 720px) and (hover: hover) and (pointer: fine)');
-   var active = null;
-   function card(target) { return target instanceof Element ? target.closest('.br-catalog-card') : null; }
-   function closePreview() { active = null; preview.hidden = true; }
-   grid.addEventListener('pointerover', function (event) {
-      var link = card(event.target);
-      if (!canZoom.matches || event.pointerType !== 'mouse' || !link || link === active) return;
-      var original = link.querySelector(':scope > img');
+   var link = preview.querySelector('a.br-card-model');
+   var text = preview.querySelector('.br-model-unlinked');
+   grid.addEventListener('click', function (event) {
+      var card = event.target instanceof Element && event.target.closest('button.br-catalog-card');
+      if (!card) return;
+      var original = card.querySelector(':scope > img');
+      var badge = card.parentElement.querySelector('.br-card-model');
       var size = original.getBoundingClientRect();
-      var scale = Math.min(2, innerWidth * 0.94 / size.width, innerHeight * 0.9 / size.height);
-      var src = original.currentSrc || original.src;
-      if (!src || !isFinite(scale) || !size.width || !size.height) return;
-      active = link;
-      image.src = src;
-      caption.textContent = link.querySelector('.br-card-model')?.textContent || '';
+      var scale = Math.min(2, innerWidth * 0.94 / size.width, innerHeight * 0.88 / size.height);
+      if (!size.width || !size.height || !isFinite(scale)) return;
+      image.src = original.currentSrc || original.src;
+      image.alt = original.alt;
       image.style.width = size.width * scale + 'px';
       image.style.height = size.height * scale + 'px';
-      preview.hidden = false;
+      var href = badge && badge.getAttribute('href');
+      link.hidden = !href;
+      text.hidden = !!href;
+      if (href) {
+         link.setAttribute('href', href);
+         link.setAttribute('aria-label', badge.getAttribute('aria-label'));
+         link.textContent = badge.textContent;
+      } else {
+         link.removeAttribute('href');
+         text.textContent = badge ? badge.textContent : '';
+      }
+      if (!preview.open) preview.showModal();
    });
-   grid.addEventListener('pointerout', function (event) {
-      if (active && card(event.target) === active && card(event.relatedTarget) !== active) closePreview();
-   });
-   document.getElementById('filter').addEventListener('click', closePreview);
-   document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closePreview(); });
-   window.addEventListener('blur', closePreview);
-   window.addEventListener('resize', closePreview);
+   preview.addEventListener('click', function (event) { if (event.target === preview) preview.close(); });
+   window.addEventListener('resize', function () { if (preview.open) preview.close(); });
 }());
 </script>
 </body>
