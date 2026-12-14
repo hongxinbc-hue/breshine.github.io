@@ -1,6 +1,8 @@
 (function ($) {
     'use strict';
 
+    if (!$) return;
+
     var onePageHeader = $('.one_page');
     var navScroll = onePageHeader.find('.trading_menu .nav_scroll');
     if (navScroll.length && $.fn.onePageNav) {
@@ -84,7 +86,7 @@
             startHomeSlider();
         });
     }
-})(jQuery);
+})(window.jQuery);
 
 
 /* Image-only UI safeguards. Catalogue PDFs and ordinary links stay available. */
