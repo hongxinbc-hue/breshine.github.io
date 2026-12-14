@@ -128,3 +128,26 @@
         if (typeof viewer.showModal === 'function' && !viewer.open) viewer.showModal();
     });
 })();
+
+
+/* Extend shared product menus on pages without static category links. */
+(function () {
+    'use strict';
+    var paths = [
+        ['ceiling-lamp', 'CEILING LAMP'],
+        ['led-light-source', 'LED SOURCE'],
+        ['led-flash', 'LED FLASH']
+    ];
+    document.querySelectorAll('.catalog-menu ul.catalog-options').forEach(function (menu) {
+        paths.forEach(function (entry) {
+            var href = '/products/?category=' + entry[0];
+            if (menu.querySelector('a[href="' + href + '"]')) return;
+            var li = document.createElement('li');
+            var link = document.createElement('a');
+            link.href = href;
+            link.textContent = entry[1];
+            li.appendChild(link);
+            menu.appendChild(li);
+        });
+    });
+}());
