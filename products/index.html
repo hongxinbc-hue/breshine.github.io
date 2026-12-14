@@ -14,28 +14,22 @@
    <!-- Favicon Icon -->
 
    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
-   <link rel="stylesheet" type="text/css" href="../assets/css/venobox.css">
+
    <link rel="stylesheet" type="text/css" href="../assets/css/plugin_theme_css.css">
    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20261214-fonts">
    <link rel="stylesheet" type="text/css" href="../assets/css/responsive.css?v=20260714-2">
    <link rel="stylesheet" href="../assets/css/breshine-inquiry.css?v=15">
    <style>
       main .product-area-aligned { padding-top: 11px; }
-      .product-area-aligned .witr_section_title_inner .br-catalog-intro {
-         margin: 5px auto 0;
-         padding: 0 12px;
-         color: #475569;
-         font-size: 15px;
-         line-height: 1.45;
-         width: auto;
-      }
       #br-catalog-title { scroll-margin-top: 32px; }
       .br-catalog-bar { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; margin-bottom:8px; padding-inline:var(--br-grid-left-inset,0px) var(--br-grid-right-inset,0px); }
-      .br-catalog-bar .portfolio_nav { grid-column:1; min-width:0; margin-bottom:0; }
-      .product-area-aligned .br-catalog-bar .portfolio_nav ul { justify-content:flex-start; }
+      .br-catalog-bar .portfolio_nav { grid-column:1; min-width:0; margin-bottom:0; overflow-x:auto; scrollbar-width:none; }
+      .product-area-aligned .br-catalog-bar .portfolio_nav ul { width:max-content; min-width:100%; justify-content:flex-start; flex-wrap:nowrap; }
+      .br-catalog-bar #filter li { flex:0 0 auto; white-space:nowrap; }
       #br-search-status { color:#475569; font-size:13px; margin:0 0 5px; }
       #br-catalog-pager { display:flex; align-items:center; gap:7px; justify-self:end; flex:0 0 auto; color:#34483f; font-weight:650; font-size:12px; }
-      #br-catalog-pager[hidden] { display:none; }
+      #br-catalog-pager[hidden] { display:flex !important; visibility:hidden; pointer-events:none; }
+      #br-catalog-page { min-width:30px; text-align:center; white-space:nowrap; }
       #br-catalog-pager button { display:grid; place-items:center; width:30px; height:27px; padding:0; border-radius:4px; border:1px solid #b7c6bf; background:#fff; color:#29483c; font-size:16px; cursor:pointer; }
       #br-catalog-pager button:disabled { opacity:.38; cursor:default; }
       #br-catalog-pager button:not(:disabled):hover { color:#fff; background:#24483a; }
@@ -48,7 +42,6 @@
       #em_load .br-catalog-card { display: block; width:100%; border:0; padding:0; cursor:zoom-in; background: #fff; }
       #em_load .br-catalog-card:focus-visible { outline: 3px solid #03a9f4; outline-offset: -3px; }
       #em_load .br-catalog-card > img { display: block; width: 100%; height: auto; aspect-ratio: 19/11; object-fit: contain; }
-      #em_load .eportfolio_item .prot_content { display: none; }
       .product-area-aligned.port2clmn .portfolio_nav #filter li {
          padding: 6px 16px;
          font-size: 14px;
@@ -98,7 +91,6 @@
          .br-catalog-page .product-area-aligned .witr_section_title { margin-bottom: 5px; }
          .br-catalog-page .product-area-aligned .witr_image_title { margin: 4px 0 0; }
          .br-catalog-page .product-area-aligned .witr_image_title img { display: block; height: 10px; width: auto; margin: 0 auto; }
-         .br-catalog-page .product-area-aligned .br-catalog-intro { margin-top: 3px; line-height: 1.25; }
          .br-catalog-page .br-catalog-bar { margin-bottom: 6px; }
          .br-catalog-page .product-area-aligned .pstyle2 { container-type: size; }
          .br-catalog-page #em_load {
@@ -310,7 +302,7 @@
 <script src="../assets/js/jquery-3.5.1.min.js?v=20261214"></script>
 <script src="../assets/js/theme-pluginjs.js"></script>
 <script src="../assets/js/theme.js?v=20261214-navfix"></script>
-<script src="../assets/js/catalog-gallery-v12.js"></script>
+<script src="../assets/js/catalog-gallery-v13.js"></script>
 <dialog class="br-zoom-preview" aria-label="Enlarged product photo">
    <div class="br-zoom-image">
       <form method="dialog"><button class="br-zoom-close" type="submit" aria-label="Close preview" autofocus>&times;</button></form>
