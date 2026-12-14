@@ -30,6 +30,14 @@
          width: auto;
       }
       #br-catalog-title { scroll-margin-top: 32px; }
+      .br-catalog-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; }
+      .br-catalog-tools:has(#br-search-status[hidden]):has(#br-catalog-pager[hidden]) { display:none; }
+      #br-search-status { color:#475569; font-size:13px; margin:0; }
+      #br-catalog-pager { display:flex; align-items:center; gap:7px; margin-left:auto; flex:0 0 auto; color:#34483f; font-weight:650; font-size:12px; }
+      #br-catalog-pager[hidden] { display:none; }
+      #br-catalog-pager button { display:grid; place-items:center; width:30px; height:27px; padding:0; border-radius:4px; border:1px solid #b7c6bf; background:#fff; color:#29483c; font-size:16px; cursor:pointer; }
+      #br-catalog-pager button:disabled { opacity:.38; cursor:default; }
+      #br-catalog-pager button:not(:disabled):hover { color:#fff; background:#24483a; }
       #em_load { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 0; }
       #em_load::before, #em_load::after { display: none; }
       #em_load > div { width: auto; max-width: none; min-width: 0; padding: 0; margin: 0; }
@@ -233,7 +241,14 @@
 
 
 
-               <p id="br-search-status" role="status" hidden style="text-align:center;margin:0 0 6px;font-size:14px"></p>
+               <div class="br-catalog-tools">
+                  <p id="br-search-status" role="status" hidden></p>
+                  <nav id="br-catalog-pager" aria-label="Product pages" hidden>
+                     <button id="br-catalog-previous" type="button" aria-label="Previous page" title="Previous page" aria-controls="em_load">&#8592;</button>
+                     <span id="br-catalog-page" aria-live="polite"></span>
+                     <button id="br-catalog-next" type="button" aria-label="Next page" title="Next page" aria-controls="em_load">&#8594;</button>
+                  </nav>
+               </div>
                <div class="pstyle2">
                   <div class="row portfolio_active" id="em_load">
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release CAMPING-LIGHT">
@@ -299,7 +314,7 @@
 <script src="../assets/js/venobox.min.js"></script>
 <script src="../assets/js/theme-pluginjs.js"></script>
 <script src="../assets/js/theme.js?v=20261214-imageguard"></script>
-<script src="../assets/js/catalog-gallery-v7.js"></script>
+<script src="../assets/js/catalog-gallery-v8.js"></script>
 <div class="br-zoom-preview" hidden aria-hidden="true"><div class="br-zoom-image"><img alt=""><span class="br-card-brand"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span><span class="br-card-model"></span></div></div>
 <script>
 (function () {
