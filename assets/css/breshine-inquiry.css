@@ -322,25 +322,33 @@ button,input,select,textarea { font-family:inherit; }
   .witrfm_area .footer-bottom { padding-block:7px; }
 }
 
+/* Shared mobile type scale; use smaller labels without shrinking input text. */
 @media (max-width:767px) {
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { --br-mobile-title:26px; --br-mobile-section:19px; --br-mobile-body:14px; --br-mobile-label:12px; }
+  body :is(main, .mobile_logo_area, .br-footer-grid),
+  body :is(main h1,main h2,main h3,main h4) { font-family:var(--br-font); }
   body .br-home-hero .br-home-copy h1,
   body .br-series-hero h1,
   body .br-contact-landing .br-contact-intro h1,
-  body.br-catalog-page main #br-catalog-title { font-size:clamp(24px,7vw,30px); line-height:1.16; }
+  body.br-catalog-page main #br-catalog-title,
+  body .br-detail .br-detail-id { font-size:var(--br-mobile-title); line-height:1.16; }
+  body .br-contact-inquiry h2, body .br-feature h2, body .br-content h2,
+  body .br-detail .br-detail-name, body .br-collection .br-model h3 {
+    font-size:var(--br-mobile-section); line-height:1.24;
+  }
   body .br-home-hero .br-home-copy p:not(.br-kicker),
   body .br-series-hero p:not(.br-kicker),
   body .br-contact-landing .br-contact-description,
-  body .br-detail .br-detail-intro { font-size:14px; line-height:1.5; }
+  body .br-detail .br-detail-intro,
+  body .br-feature p:not(.br-kicker) { font-size:var(--br-mobile-body); line-height:1.5; }
   body.br-about .br-home-hero .br-home-copy p.br-about-name { font-size:16px; }
-  body .br-detail .br-detail-id { font-size:31px; }
-  body .br-detail .br-detail-name { font-size:19px; }
   body .br-contact-landing .br-contact-details dd,
-  body .br-contact-landing .br-contact-details address { font-size:13px; }
-  body .br-btn { font-size:14px; }
-}
-
-@media (max-width:767px) {
-  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-  /* Avoid covering contact details with the desktop floating control. */
+  body .br-contact-landing .br-contact-details address,
+  body .br-form label { font-size:13px; }
+  body .br-form input:not([type=hidden]),body .br-form textarea,body .br-form select { font-size:16px; }
+  body .br-btn { font-size:var(--br-mobile-body); }
+  body .br-kicker,body .br-detail .br-crumbs,body .br-detail .br-quote-hint,
+  body.br-catalog-page #br-search-status { font-size:var(--br-mobile-label); }
   body #scrollUp { display:none!important; }
 }
