@@ -30,13 +30,9 @@
          width: auto;
       }
       #br-catalog-title { scroll-margin-top: 32px; }
-      .br-catalog-bar { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; margin-bottom:8px; }
-      .br-catalog-bar .portfolio_nav { grid-column:2; min-width:0; margin-bottom:0; }
+      .br-catalog-bar { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; margin-bottom:8px; padding-inline-end:var(--br-grid-right-inset,0px); }
+      .br-catalog-bar .portfolio_nav { grid-column:1; min-width:0; margin-bottom:0; }
       #br-search-status { color:#475569; font-size:13px; margin:0 0 5px; }
-      @media (max-width: 991px) {
-         .br-catalog-bar { grid-template-columns:minmax(0,1fr) auto; }
-         .br-catalog-bar .portfolio_nav { grid-column:1; }
-      }
       #br-catalog-pager { display:flex; align-items:center; gap:7px; justify-self:end; flex:0 0 auto; color:#34483f; font-weight:650; font-size:12px; }
       #br-catalog-pager[hidden] { display:none; }
       #br-catalog-pager button { display:grid; place-items:center; width:30px; height:27px; padding:0; border-radius:4px; border:1px solid #b7c6bf; background:#fff; color:#29483c; font-size:16px; cursor:pointer; }
@@ -311,10 +307,10 @@
       </div>
    </div>
    </footer>
-<script src="../assets/js/jquery-3.5.1.min.js"></script>
+<script src="../assets/js/jquery-3.5.1.min.js?v=20261214"></script>
 <script src="../assets/js/theme-pluginjs.js"></script>
-<script src="../assets/js/theme.js?v=20261214-imageguard"></script>
-<script src="../assets/js/catalog-gallery-v10.js"></script>
+<script src="../assets/js/theme.js?v=20261214-navfix"></script>
+<script src="../assets/js/catalog-gallery-v11.js"></script>
 <dialog class="br-zoom-preview" aria-label="Enlarged product photo">
    <div class="br-zoom-image">
       <form method="dialog"><button class="br-zoom-close" type="submit" aria-label="Close preview" autofocus>&times;</button></form>
