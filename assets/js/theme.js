@@ -153,3 +153,35 @@
         });
     });
 }());
+
+
+/* Close the Products disclosure without swallowing the click below it. */
+(function () {
+    'use strict';
+    var openCatalogMenus = 'details.catalog-menu[open]';
+    function dismissOutside(event) {
+        document.querySelectorAll(openCatalogMenus).forEach(function (menu) {
+            if (!menu.contains(event.target)) menu.open = false;
+        });
+    }
+    document.addEventListener('pointerup', dismissOutside, true);
+    document.addEventListener('click', function (event) {
+        dismissOutside(event);
+        if (!(event.target instanceof Element)) return;
+        var link = event.target.closest('details.catalog-menu .catalog-options a[href]');
+        if (link) link.closest('details.catalog-menu').open = false;
+    }, true);
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        document.querySelectorAll(openCatalogMenus).forEach(function (menu) {
+            var restoreFocus = menu.contains(document.activeElement);
+            menu.open = false;
+            var trigger = menu.querySelector('summary');
+            if (restoreFocus && trigger) trigger.focus();
+        });
+    });
+    window.addEventListener('pageshow', function (event) {
+        if (!event.persisted) return;
+        document.querySelectorAll(openCatalogMenus).forEach(function (menu) { menu.open = false; });
+    });
+}());
