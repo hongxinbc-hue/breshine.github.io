@@ -187,4 +187,19 @@ body.br-product-detail > main {flex:1 0 auto}
 <script src="../assets/js/jquery-3.5.1.min.js"></script>
 <script src="../assets/js/theme-pluginjs.js"></script>
 <script src="../assets/js/theme.js?v=20261214-imageguard"></script>
+<script>
+(function(){
+ var g=document.querySelector('.br-detail-gallery'), main=g&&g.querySelector('.br-detail-photo img');
+ if(!main||g.querySelector('.br-detail-thumbnails'))return;
+ var scene=main.getAttribute('src'), row=document.createElement('div');
+ row.className='br-detail-thumbnails';row.setAttribute('role','group');row.setAttribute('aria-label','Product photos');
+ ['../data/images/RHC3PRO-white.png',scene].forEach(function(src,i){
+  var b=document.createElement('button'),img=document.createElement('img');
+  b.type='button';b.className='br-detail-thumb';b.setAttribute('aria-label',i?'Show lifestyle photo':'Show product photo');
+  img.src=src;img.alt='';b.appendChild(img);row.appendChild(b);
+  b.addEventListener('click',function(){main.src=src;main.alt=i?'RHC3PRO camping light in use':'RHC3PRO product photo on white';row.querySelectorAll('button').forEach(function(el){el.setAttribute('aria-pressed',String(el===b));});});
+ });
+ g.appendChild(row);row.querySelector('button').click();
+})();
+</script>
 </body></html>
