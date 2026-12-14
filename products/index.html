@@ -104,6 +104,19 @@
    <meta property="og:image:alt" content="BRESHINE portable LED lantern">
    <meta name="twitter:card" content="summary_large_image">
    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://breshine.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://breshine.com/products/"}]}</script>
+<style>
+.br-nav-search{position:relative;display:inline-block;vertical-align:middle;color:#272727;text-align:left}
+.br-nav-search summary{display:grid;place-items:center;width:34px;height:36px;cursor:pointer;list-style:none}
+.br-nav-search summary::-webkit-details-marker{display:none}
+.br-nav-search summary:focus-visible{outline:2px solid #03a9f4}
+.trading_nav_area.prefix .br-nav-search,.hbg2 .br-nav-search{color:#fff}
+.br-nav-search-panel{position:absolute;right:0;top:100%;display:flex;align-items:end;gap:8px;width:min(350px,calc(100vw - 28px));padding:12px;background:#fff;border:1px solid #d6e2db;border-radius:8px;box-shadow:0 10px 27px #192e2840;color:#223930;z-index:1200;font:14px/1.4 var(--br-font,system-ui)}
+.br-nav-search-panel label{flex:1;margin:0;font-size:13px;font-weight:650}
+.br-nav-search-panel input{display:block;width:100%;margin-top:5px;padding:7px 8px;border:1px solid #8da399;border-radius:4px;font:inherit}
+.br-nav-search-panel button{border:0;padding:8px 11px;background:#24483a;color:#fff;font-weight:700;border-radius:4px}
+.br-nav-search:not([open]) .br-nav-search-panel{display:none}
+@media(max-width:767px){.catalog-mobile .br-nav-search summary{width:28px}.catalog-mobile .br-nav-search-panel{right:-6px;max-width:calc(100vw - 32px)}}
+</style>
 </head>
 
 <body class="br-catalog-page">
@@ -121,7 +134,12 @@
                                     <ul class="catalog-subseries"><li><a href="../products/silicone-tap-night-lights/">Silicone Tap Lights</a></li></ul>
                                  </li>
                               </ul>
-                           </details></div><a class="catalog-mobile-contact" href="/about.html">About Us</a><a class="catalog-mobile-contact" href="../contact/">Contact</a></nav>
+                           </details></div><a class="catalog-mobile-contact" href="/about.html">About Us</a><a class="catalog-mobile-contact" href="../contact/">Contact</a><details class="br-nav-search">
+  <summary aria-label="Search Products" title="Search Products"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.75"></circle><path d="m15 15 4.5 4.5"></path></svg></summary>
+  <form class="br-nav-search-panel" action="/products/" method="get" role="search" aria-label="Search this website">
+    <label>Search Products<input name="q" type="search" required maxlength="100" placeholder="Model, name or category" autocomplete="off"></label><button type="submit">Search</button>
+  </form>
+ </details></nav>
       </div>
 
       <div class="trading-main-menu one_page hidden-xs hidden-sm witr_h_h10">
@@ -151,6 +169,12 @@
                            </details></div></li>
                            <li><a href="/about.html">About Us</a></li>
                            <li class="menu-item-has-children"><a href="../contact/">Contact</a></li>
+                           <li class="br-nav-search-item"><details class="br-nav-search">
+  <summary aria-label="Search Products" title="Search Products"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.75"></circle><path d="m15 15 4.5 4.5"></path></svg></summary>
+  <form class="br-nav-search-panel" action="/products/" method="get" role="search" aria-label="Search this website">
+    <label>Search Products<input name="q" type="search" required maxlength="100" placeholder="Model, name or category" autocomplete="off"></label><button type="submit">Search</button>
+  </form>
+ </details></li>
                         </ul>
                      </nav>
                   </div>
@@ -196,6 +220,7 @@
 
 
 
+               <p id="br-search-status" role="status" hidden style="text-align:center;margin:0 0 6px;font-size:14px"></p>
                <div class="pstyle2">
                   <div class="row portfolio_active" id="em_load">
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release CAMPING-LIGHT">
@@ -223,7 +248,7 @@
                         <div class="single_protfolio"><a class="br-catalog-card venobox" href="/data/images/BRN607.png" data-gall="productGallery"><img src="/data/images/BRN607.png" alt="BRESHINE BRN607" loading="lazy"></a></div>
                      </div>
                      <div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 eportfolio_item product-card New-Release NIGHT-LIGHT">
-                        <div class="single_protfolio"><a class="br-catalog-card" href="/products/silicone-tap-night-lights/#brn-s042"><img src="/assets/images/silicone-tap-lights/brn-s042-bedside.webp" alt="BRESHINE BRN-S042 mushroom night light in a warm bedside scene" loading="lazy"></a></div>
+                        <div class="single_protfolio"><a class="br-catalog-card" href="/products/brn-s042/"><img src="/assets/images/silicone-tap-lights/brn-s042-bedside.webp" alt="BRESHINE BRN-S042 mushroom night light in a warm bedside scene" loading="lazy"></a></div>
                      </div>
                   </div>
                </div>
@@ -261,7 +286,7 @@
 <script src="../assets/js/venobox.min.js"></script>
 <script src="../assets/js/theme-pluginjs.js"></script>
 <script src="../assets/js/theme.js?v=20260714-9"></script>
-<script src="../assets/js/catalog-gallery-v4.js"></script>
+<script src="../assets/js/catalog-gallery-v5.js"></script>
 <div class="br-zoom-preview" hidden aria-hidden="true"><img alt=""></div>
 <script>
 (function () {
