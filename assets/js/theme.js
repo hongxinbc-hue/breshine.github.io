@@ -85,3 +85,46 @@
         });
     }
 })(jQuery);
+
+
+/* Image-only UI safeguards. Catalogue PDFs and ordinary links stay available. */
+(function () {
+    'use strict';
+    var imageTarget = 'img, picture, a:has(img), .br-card-brand, .br-card-model, .br-detail-thumb, .br-catalog-card, .br-zoom-image';
+    var imageFile = /\.(?:avif|gif|jpe?g|png|svg|webp)(?:$|[?#])/i;
+    function imageAction(event) {
+        if (!(event.target instanceof Element)) return;
+        var target = event.target;
+        var link = target.closest('a');
+        if (target.closest(imageTarget) || link && imageFile.test(link.getAttribute('href') || '')) event.preventDefault();
+    }
+    document.addEventListener('contextmenu', imageAction, true);
+    document.addEventListener('dragstart', imageAction, true);
+    var css = document.createElement('style');
+    css.id = 'br-image-guard';
+    css.textContent = 'img,picture,a:has(img),.br-detail-thumb,.br-catalog-card{-webkit-touch-callout:none;-webkit-user-drag:none}' +
+      '.br-image-viewer{box-sizing:border-box;width:min(94vw,1020px);max-height:94dvh;border:0;border-radius:12px;padding:12px;background:#182623;color:#fff}' +
+      '.br-image-viewer::backdrop{background:#111b18aa}' +
+      '.br-image-viewer img{display:block;width:100%;height:auto;max-height:78dvh;object-fit:contain}' +
+      '.br-image-viewer button{display:block;margin:0 0 8px auto;background:#fff;color:#182623;padding:6px 12px;border:0;border-radius:5px;font-weight:650}';
+    document.head.appendChild(css);
+    document.addEventListener('click', function (event) {
+        var button = event.target instanceof Element && event.target.closest('button.br-detail-thumb');
+        if (!button) return;
+        var thumb = button.querySelector('img');
+        var viewer = document.querySelector('.br-image-viewer');
+        if (!viewer) {
+            viewer = document.createElement('dialog');
+            viewer.className = 'br-image-viewer';
+            viewer.setAttribute('aria-label', 'Product photo');
+            viewer.innerHTML = '<button type="button" autofocus>Close</button><img alt="" draggable="false">';
+            viewer.querySelector('button').addEventListener('click', function () { viewer.close(); });
+            viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+            document.body.appendChild(viewer);
+        }
+        var image = viewer.querySelector('img');
+        image.src = thumb.currentSrc || thumb.src;
+        image.alt = thumb.alt;
+        if (typeof viewer.showModal === 'function' && !viewer.open) viewer.showModal();
+    });
+})();
