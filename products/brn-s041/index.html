@@ -29,7 +29,8 @@ body.br-product-detail > main {flex:1 0 auto}
 .br-detail-photo {margin:0;background:white;border:1px solid #dbe4dc;border-radius:18px;overflow:hidden}
 .br-detail-photo img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .br-detail-gallery {min-width:0}
-.br-detail-thumb {display:block;position:relative;width:110px;margin-top:9px;border-radius:8px;padding:0;border:none;background:transparent}
+.br-detail-thumbnails {display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.br-detail-thumb {display:block;position:relative;width:min(110px, 45%);border-radius:8px;padding:0;border:none;background:transparent}
 .br-detail-thumb img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;box-sizing:border-box;border:1px solid #95ad9e;border-radius:8px;background:#fff;pointer-events:none;transform-origin:left bottom}
 @media (hover:hover) and (pointer:fine) {
  .br-detail-thumb img {transition:transform 170ms ease,box-shadow 170ms ease}
@@ -147,7 +148,10 @@ body.br-product-detail > main {flex:1 0 auto}
     <figure class="br-detail-photo">
     <img src="../../assets/images/silicone-tap-lights/brn-s041.webp" width="800" height="800" fetchpriority="high" alt="Round Cat BRN-S041 silicone tap night light">
     </figure>
+    <div class="br-detail-thumbnails" role="group" aria-label="Product photos">
     <button type="button" class="br-detail-thumb" aria-haspopup="dialog" aria-label="View the round cat night light photo"><img src="../../assets/images/silicone-tap-lights/brn-s041.webp" width="800" height="800" alt="Round Cat silicone tap night light thumbnail"></button>
+    <button type="button" class="br-detail-thumb" aria-haspopup="dialog" aria-label="View the bedside scene"><img src="../../assets/images/silicone-tap-lights/brn-s041-bedside.webp" width="1000" height="1000" loading="lazy" alt="Round Cat silicone tap night light on an oak bedside table"></button>
+    </div>
    </div>
    <div>
     <p class="br-kicker">BRESHINE &nbsp; / &nbsp; SILICONE TAP NIGHT LIGHTS</p>
