@@ -30,10 +30,14 @@
          width: auto;
       }
       #br-catalog-title { scroll-margin-top: 32px; }
-      .br-catalog-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; }
-      .br-catalog-tools:has(#br-search-status[hidden]):has(#br-catalog-pager[hidden]) { display:none; }
-      #br-search-status { color:#475569; font-size:13px; margin:0; }
-      #br-catalog-pager { display:flex; align-items:center; gap:7px; margin-left:auto; flex:0 0 auto; color:#34483f; font-weight:650; font-size:12px; }
+      .br-catalog-bar { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; margin-bottom:8px; }
+      .br-catalog-bar .portfolio_nav { grid-column:2; min-width:0; margin-bottom:0; }
+      #br-search-status { color:#475569; font-size:13px; margin:0 0 5px; }
+      @media (max-width: 991px) {
+         .br-catalog-bar { grid-template-columns:minmax(0,1fr) auto; }
+         .br-catalog-bar .portfolio_nav { grid-column:1; }
+      }
+      #br-catalog-pager { display:flex; align-items:center; gap:7px; justify-self:end; flex:0 0 auto; color:#34483f; font-weight:650; font-size:12px; }
       #br-catalog-pager[hidden] { display:none; }
       #br-catalog-pager button { display:grid; place-items:center; width:30px; height:27px; padding:0; border-radius:4px; border:1px solid #b7c6bf; background:#fff; color:#29483c; font-size:16px; cursor:pointer; }
       #br-catalog-pager button:disabled { opacity:.38; cursor:default; }
@@ -53,7 +57,6 @@
          border-radius: 9px 9px 0 0;
       }
       .product-area-aligned .witr_section_title { margin-bottom: 10px; }
-      .product-area-aligned .portfolio_nav { margin-bottom: 8px; }
       .product-area-aligned .witr_image_title { margin-bottom: 2px; }
       #br-catalog-title { font-size: clamp(28px, 4.1vh, 38px); line-height: 1.12; }
       #em_load .product-card, #em_load .product-card .single_protfolio { position: relative; overflow: visible; }
@@ -99,7 +102,7 @@
          .br-catalog-page .product-area-aligned .witr_image_title { margin: 4px 0 0; }
          .br-catalog-page .product-area-aligned .witr_image_title img { display: block; height: 10px; width: auto; margin: 0 auto; }
          .br-catalog-page .product-area-aligned .br-catalog-intro { margin-top: 3px; line-height: 1.25; }
-         .br-catalog-page .product-area-aligned .portfolio_nav { margin-bottom: 6px; }
+         .br-catalog-page .br-catalog-bar { margin-bottom: 6px; }
          .br-catalog-page .product-area-aligned .pstyle2 { container-type: size; }
          .br-catalog-page #em_load {
             --br-row-max: min(245px, calc((100cqh - 12px) / 3));
@@ -223,26 +226,15 @@
 
 
 
-               <div class="clearfix row kicuakta">
-                  <div class="col-md-12">
-                     <div class="portfolio_nav wittr_pfilter_menu">
-                        <ul id="filter" class="filter_menu">
-
-
-                           <li class="current_menu_item" data-category="NEW RELEASE" data-filter=".New-Release">NEW
-                              RELEASE</li>
-                           <li data-category="CAMPING LIGHT" data-filter=".CAMPING-LIGHT">CAMPING LIGHT</li>
-                           <li data-category="NIGHT LIGHT" data-filter=".NIGHT-LIGHT">NIGHT LIGHT</li>
-
-                        </ul>
-                     </div>
+               <p id="br-search-status" role="status" hidden></p>
+               <div class="br-catalog-bar">
+                  <div class="portfolio_nav wittr_pfilter_menu">
+                     <ul id="filter" class="filter_menu">
+                        <li class="current_menu_item" data-category="NEW RELEASE" data-filter=".New-Release">NEW RELEASE</li>
+                        <li data-category="CAMPING LIGHT" data-filter=".CAMPING-LIGHT">CAMPING LIGHT</li>
+                        <li data-category="NIGHT LIGHT" data-filter=".NIGHT-LIGHT">NIGHT LIGHT</li>
+                     </ul>
                   </div>
-               </div>
-
-
-
-               <div class="br-catalog-tools">
-                  <p id="br-search-status" role="status" hidden></p>
                   <nav id="br-catalog-pager" aria-label="Product pages" hidden>
                      <button id="br-catalog-previous" type="button" aria-label="Previous page" title="Previous page" aria-controls="em_load">&#8592;</button>
                      <span id="br-catalog-page" aria-live="polite"></span>
