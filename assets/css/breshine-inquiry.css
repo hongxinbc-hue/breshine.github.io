@@ -338,3 +338,9 @@ button,input,select,textarea { font-family:inherit; }
   body .br-contact-landing .br-contact-details address { font-size:13px; }
   body .br-btn { font-size:14px; }
 }
+
+@media (max-width:767px) {
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  /* Avoid covering contact details with the desktop floating control. */
+  body #scrollUp { display:none!important; }
+}
