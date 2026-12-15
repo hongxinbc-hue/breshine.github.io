@@ -105,8 +105,8 @@
         return escapeHtml(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    var catalogGroups={'HOME LIGHTING':['NIGHT LIGHT','CEILING LIGHT'],'OUTDOOR LIGHTING':['CAMPING LIGHT','LED FLASH']};
-    function primaryCategory(product){var model=(product.model||product.id||'').toUpperCase();return model==='RHF3'?'LED FLASH':model==='RHT1'?'OUTDOOR LIGHTING':product.category;}
+    var catalogGroups={'HOME LIGHTING':['NIGHT LIGHT','CEILING LIGHT'],'OUTDOOR LIGHTING':['CAMPING LIGHT','LED FLASH','HEADLAMPS']};
+    function primaryCategory(product){var model=(product.model||product.id||'').toUpperCase();return model==='RHF3'?'LED FLASH':model==='RHT1'?'HEADLAMPS':product.category;}
     // Products with an existing reviewed horizontal feature graphic.
     var releaseFeatureModels=new Set(['RH38MINI','RHG3','RHE3S','RHC3PRO','BRN203','BRN102','BRN609','BRN607','BRN-S042','BRC401']);
     function hasReleaseFeature(p){return releaseFeatureModels.has(String(p.model||p.id||'').toUpperCase());}
@@ -128,7 +128,7 @@
     }
 
     function buildCategoryTabs() {
-        var categories = ['LED LIGHT SOURCE','HOME LIGHTING','NIGHT LIGHT','CEILING LIGHT','OUTDOOR LIGHTING','CAMPING LIGHT','LED FLASH'];
+        var categories = ['LED LIGHT SOURCE','HOME LIGHTING','NIGHT LIGHT','CEILING LIGHT','OUTDOOR LIGHTING','CAMPING LIGHT','LED FLASH','HEADLAMPS'];
         products.forEach(function (product) {
             if (!product.id || !product.image || !product.category) return;
             if (product.enabled && product.enabled !== '1') return;
@@ -138,7 +138,7 @@
         var hasNewProducts = products.some(function (p) { return p.id && p.image && p.is_new === '1' && hasReleaseFeature(p) && (!p.enabled || p.enabled === '1'); });
         var requested = new URLSearchParams(window.location.search).get('category');
         var categoryBySlug = {'camping-light': 'CAMPING LIGHT', 'night-lamp': 'NIGHT LIGHT',
-            'ceiling-lamp': 'CEILING LIGHT', 'led-light-source': 'LED LIGHT SOURCE', 'led-flash': 'LED FLASH', 'home-lighting': 'HOME LIGHTING', 'outdoor-lighting':'OUTDOOR LIGHTING'};
+            'ceiling-lamp': 'CEILING LIGHT', 'led-light-source': 'LED LIGHT SOURCE', 'led-flash': 'LED FLASH', 'home-lighting': 'HOME LIGHTING', 'outdoor-lighting':'OUTDOOR LIGHTING','headlamps':'HEADLAMPS'};
         var selectedCategory = categoryBySlug[requested] || '';
         activeCategory = activeQuery ? 'ALL PRODUCTS' : (categories.indexOf(selectedCategory) >= 0 ? selectedCategory : (hasNewProducts ? 'NEW RELEASE' : 'ALL PRODUCTS'));
 
@@ -146,7 +146,7 @@
         var tabNames = (hasNewProducts ? ['NEW RELEASE'] : []).concat(categories);
         tabNames.forEach(function (category) {
             var tab = document.createElement('li');
-            tab.textContent = ({'CEILING LIGHT':'Ceiling Lights','NIGHT LIGHT':'Night Lights','LED LIGHT SOURCE':'LED Sources','HOME LIGHTING':'Home Lighting','OUTDOOR LIGHTING':'Outdoor Lighting','CAMPING LIGHT':'Camping Lights','LED FLASH':'Flashlights'})[category]||category;
+            tab.textContent = ({'CEILING LIGHT':'Ceiling Lights','NIGHT LIGHT':'Night Lights','LED LIGHT SOURCE':'LED Sources','HOME LIGHTING':'Home Lighting','OUTDOOR LIGHTING':'Outdoor Lighting','CAMPING LIGHT':'Camping Lights','LED FLASH':'Flashlights','HEADLAMPS':'Headlamps'})[category]||category;
             if(catalogGroups['HOME LIGHTING'].includes(category))tab.dataset.parent='HOME LIGHTING';
             if(catalogGroups['OUTDOOR LIGHTING'].includes(category))tab.dataset.parent='OUTDOOR LIGHTING';
             if(catalogGroups[category]||category==='LED LIGHT SOURCE')tab.classList.add('br-primary-category');
@@ -270,7 +270,7 @@
         activeQuery = '';
         var clean = new URL(window.location.href);
         clean.searchParams.delete('q'); clean.searchParams.delete('series'); siliconeSeries = false;
-        var slugs = {'CAMPING LIGHT':'camping-light','NIGHT LIGHT':'night-lamp','CEILING LIGHT':'ceiling-lamp','LED LIGHT SOURCE':'led-light-source','LED FLASH':'led-flash','HOME LIGHTING':'home-lighting','OUTDOOR LIGHTING':'outdoor-lighting'};
+        var slugs = {'CAMPING LIGHT':'camping-light','NIGHT LIGHT':'night-lamp','CEILING LIGHT':'ceiling-lamp','LED LIGHT SOURCE':'led-light-source','LED FLASH':'led-flash','HOME LIGHTING':'home-lighting','OUTDOOR LIGHTING':'outdoor-lighting','HEADLAMPS':'headlamps'};
         if (slugs[category]) clean.searchParams.set('category', slugs[category]);
         else clean.searchParams.delete('category');
         window.history.replaceState(null, '', clean);
