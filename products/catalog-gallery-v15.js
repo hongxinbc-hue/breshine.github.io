@@ -151,7 +151,7 @@
         });
     }
 
-    function productMarkup(product, index) {
+    var campingSpecs={RH38MINI:["2 W","40×40×115 mm","150 lm"],RHG3:["2 W","38×38×112 mm","200 lm"],RHE3S:["82×58×32 mm","350 lm"],RHC3PRO:["2 W","52×52×135 mm","200 lm"],RH38:["2 W","5 modes"],RH38PRO:["3 W","45×45×128 mm","260 lm"],RHL4:["2 W","32×32×98 mm","200 lm"],RHE3:["15 W","155×70×45 mm","1500 lm"],RHE3MINI:["8 W","95×65×40 mm","850 lm"],RHE3MINIPRO:["8 W","110×68×40 mm","850 lm"],RHE3500:["15 W","295×84×50 mm","1500 lm"],RHM5:["8 W","112×66×26 mm","800 lm"],RHX1:["2 W","52×42×155 mm","180 lm"],RHX2:["2 W","52×42×155 mm","180 lm"],RHX3:["2 W","52×42×155 mm","180 lm"],RHT1:["4 W","58×36×30 mm","350 lm"],RHF3:["1 W","112×25×8 mm","120 lm"]}; function productMarkup(product, index) {
         var path = product.image.replace(/^[/]+/, '');
         var compact = /^data\/images\/(RH38MINI|RHG3|RHE3S|RHC3PRO|BRN203|BRN102|BRN609|BRN607|BRC401)\.png$/.test(path);
         var image = '/' + escapeAttr(compact ? path.replace(/\.png$/, '-card.webp') : path);
@@ -162,7 +162,7 @@
         var sameModelPage = /^[a-z0-9-]+$/i.test(rawModel) && (product.detail || '') === 'products/' + rawModel.toLowerCase() + '.html';
         var detail = (sameModelPage || /^products\/brn-s04[1-7]\/$/i.test(product.detail || '')) ? '/' + escapeAttr(product.detail) :
             /^(RH38MINI|RHG3|RHE3S|RHC3PRO|BRN203|BRN102|BRN609|BRN607|BRC401)$/i.test(rawModel) ? '/products/' + rawModel.toLowerCase() + '.html' : '';
-        return '<div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 product-card">' +
+        if (activeCategory === 'CAMPING LIGHT' && detail) { var specs=(campingSpecs[rawModel.toUpperCase()] || []).map(function(value){return '<span>'+escapeHtml(value)+'</span>';}).join(''); return '<div class="product-card br-camping-product"><div class="single_protfolio"><a class="br-catalog-card br-card-detail-link" href="'+detail+'" data-model="'+escapeAttr(rawModel)+'" aria-label="View '+escapeAttr(rawModel)+' details"><span class="br-camping-model">'+model+'</span><span class="br-camping-photo"><img src="'+image+'" alt="'+alt+'" loading="'+loading+'" decoding="async"></span><span class="br-camping-specs">'+specs+'</span></a></div></div>'; } return '<div class="col-lg-4 col-md-6 col-xs-12 col-sm-12 witr_all_mb_30 product-card">' +
             '<div class="single_protfolio"><button type="button" class="br-catalog-card" aria-haspopup="dialog" aria-label="Enlarge ' + escapeAttr(rawModel) + ' photo">' +
             '<img src="' + image + '" alt="' + alt + '" loading="' + loading + '" decoding="async">' +
             (sameModelPage ? '' : '<span class="br-card-brand" aria-hidden="true"><img src="/assets/images/logo2.png" alt="" width="500" height="100"></span>') + '</button>' +
