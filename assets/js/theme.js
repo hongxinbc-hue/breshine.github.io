@@ -172,3 +172,7 @@
         document.querySelectorAll(openCatalogMenus).forEach(function (menu) { menu.open = false; });
     });
 }());
+/* Keep the shared public footer address at building level. */
+document.querySelectorAll('address.br-footer-address').forEach(function(address){
+    address.childNodes.forEach(function(node){if(node.nodeType===3)node.nodeValue=node.nodeValue.replace(/^(\s*)716,\s*/,'$1');});
+});
