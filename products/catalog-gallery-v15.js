@@ -105,7 +105,7 @@
         return escapeHtml(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    var catalogGroups={'HOME LIGHTING':['NIGHT LIGHT','CEILING LIGHT'],'OUTDOOR LIGHTING':['CAMPING LIGHT','LED FLASH','HEADLAMPS']};
+    var catalogGroups={'HOME LIGHTING':['NIGHT LIGHT','CEILING LIGHT'],'OUTDOOR LIGHTING':['CAMPING LIGHT','LED FLASH','HEADLAMPS'],'SOLAR LIGHTS':['SOLAR WALL LIGHTS','SOLAR STREET LIGHTS','SOLAR STAKE LIGHTS']};
     function primaryCategory(product){var model=(product.model||product.id||'').toUpperCase();return model==='RHF3'?'LED FLASH':model==='RHT1'?'HEADLAMPS':product.category;}
     // Products with an existing reviewed horizontal feature graphic.
     var releaseFeatureModels=new Set(['RH38MINI','RHG3','RHE3S','RHC3PRO','BRN203','BRN102','BRN609','BRN607','BRN-S042','BRC401']);
@@ -128,7 +128,7 @@
     }
 
     function buildCategoryTabs() {
-        var categories = ['LED LIGHT SOURCE','HOME LIGHTING','NIGHT LIGHT','CEILING LIGHT','OUTDOOR LIGHTING','CAMPING LIGHT','LED FLASH','HEADLAMPS','SOLAR LIGHTS'];
+        var categories = ['LED LIGHT SOURCE','HOME LIGHTING','NIGHT LIGHT','CEILING LIGHT','OUTDOOR LIGHTING','CAMPING LIGHT','LED FLASH','HEADLAMPS','SOLAR LIGHTS','SOLAR WALL LIGHTS','SOLAR STREET LIGHTS','SOLAR STAKE LIGHTS'];
         products.forEach(function (product) {
             if (!product.id || !product.image || !product.category) return;
             if (product.enabled && product.enabled !== '1') return;
@@ -138,7 +138,7 @@
         var hasNewProducts = products.some(function (p) { return p.id && p.image && p.is_new === '1' && hasReleaseFeature(p) && (!p.enabled || p.enabled === '1'); });
         var requested = new URLSearchParams(window.location.search).get('category');
         var categoryBySlug = {'camping-light': 'CAMPING LIGHT', 'night-lamp': 'NIGHT LIGHT',
-            'ceiling-lamp': 'CEILING LIGHT', 'led-light-source': 'LED LIGHT SOURCE', 'led-flash': 'LED FLASH', 'home-lighting': 'HOME LIGHTING', 'outdoor-lighting':'OUTDOOR LIGHTING','headlamps':'HEADLAMPS','solar-lights':'SOLAR LIGHTS'};
+            'ceiling-lamp': 'CEILING LIGHT', 'led-light-source': 'LED LIGHT SOURCE', 'led-flash': 'LED FLASH', 'home-lighting': 'HOME LIGHTING', 'outdoor-lighting':'OUTDOOR LIGHTING','headlamps':'HEADLAMPS','solar-lights':'SOLAR LIGHTS','solar-wall-lights':'SOLAR WALL LIGHTS','solar-street-lights':'SOLAR STREET LIGHTS','solar-stake-lights':'SOLAR STAKE LIGHTS'};
         var selectedCategory = categoryBySlug[requested] || '';
         activeCategory = activeQuery ? 'ALL PRODUCTS' : (categories.indexOf(selectedCategory) >= 0 ? selectedCategory : (hasNewProducts ? 'NEW RELEASE' : 'ALL PRODUCTS'));
 
@@ -146,9 +146,10 @@
         var tabNames = (hasNewProducts ? ['NEW RELEASE'] : []).concat(categories);
         tabNames.forEach(function (category) {
             var tab = document.createElement('li');
-            tab.textContent = ({'CEILING LIGHT':'Ceiling Lights','NIGHT LIGHT':'Night Lights','LED LIGHT SOURCE':'LED Sources','HOME LIGHTING':'Home Lighting','OUTDOOR LIGHTING':'Outdoor Lighting','CAMPING LIGHT':'Camping Lights','LED FLASH':'Flashlights','HEADLAMPS':'Headlamps','SOLAR LIGHTS':'Solar Lights'})[category]||category;
+            tab.textContent = ({'CEILING LIGHT':'Ceiling Lights','NIGHT LIGHT':'Night Lights','LED LIGHT SOURCE':'LED Sources','HOME LIGHTING':'Home Lighting','OUTDOOR LIGHTING':'Outdoor Lighting','CAMPING LIGHT':'Camping Lights','LED FLASH':'Flashlights','HEADLAMPS':'Headlamps','SOLAR LIGHTS':'Solar Lights','SOLAR WALL LIGHTS':'Wall Lights','SOLAR STREET LIGHTS':'Street Lights','SOLAR STAKE LIGHTS':'Stake Lights'})[category]||category;
             if(catalogGroups['HOME LIGHTING'].includes(category))tab.dataset.parent='HOME LIGHTING';
             if(catalogGroups['OUTDOOR LIGHTING'].includes(category))tab.dataset.parent='OUTDOOR LIGHTING';
+            if(catalogGroups['SOLAR LIGHTS'].includes(category))tab.dataset.parent='SOLAR LIGHTS';
             if(catalogGroups[category]||category==='LED LIGHT SOURCE'||category==='SOLAR LIGHTS')tab.classList.add('br-primary-category');
             tab.dataset.category = category;
             tab.tabIndex = 0;
@@ -273,7 +274,7 @@
         activeQuery = '';
         var clean = new URL(window.location.href);
         clean.searchParams.delete('q'); clean.searchParams.delete('series'); siliconeSeries = false;
-        var slugs = {'CAMPING LIGHT':'camping-light','NIGHT LIGHT':'night-lamp','CEILING LIGHT':'ceiling-lamp','LED LIGHT SOURCE':'led-light-source','LED FLASH':'led-flash','HOME LIGHTING':'home-lighting','OUTDOOR LIGHTING':'outdoor-lighting','HEADLAMPS':'headlamps','SOLAR LIGHTS':'solar-lights'};
+        var slugs = {'CAMPING LIGHT':'camping-light','NIGHT LIGHT':'night-lamp','CEILING LIGHT':'ceiling-lamp','LED LIGHT SOURCE':'led-light-source','LED FLASH':'led-flash','HOME LIGHTING':'home-lighting','OUTDOOR LIGHTING':'outdoor-lighting','HEADLAMPS':'headlamps','SOLAR LIGHTS':'solar-lights','SOLAR WALL LIGHTS':'solar-wall-lights','SOLAR STREET LIGHTS':'solar-street-lights','SOLAR STAKE LIGHTS':'solar-stake-lights'};
         if (slugs[category]) clean.searchParams.set('category', slugs[category]);
         else clean.searchParams.delete('category');
         window.history.replaceState(null, '', clean);
@@ -292,12 +293,12 @@
         });
     }
 
-    Promise.all([readTable('/data/products.csv'), readTable('/products/runhui-catalog.csv')]).then(function (tables) {
+    Promise.all([readTable('/data/products.csv'), readTable('/products/runhui-catalog.csv'), readTable('/products/shengke-catalog.csv').catch(function(){return [];})]).then(function (tables) {
         var existing = tables[0];
         var ids = new Set(existing.map(function (p) { return p.id.toLowerCase(); }));
         var newItems = tables[1].filter(function (p) { return !ids.has(p.id.toLowerCase()); });
         var insertAt = existing.reduce(function (index, p, i) { return p.category === 'CAMPING LIGHT' ? i + 1 : index; }, 0);
-        products = existing.slice(0, insertAt).concat(newItems, existing.slice(insertAt));
+        products = existing.slice(0, insertAt).concat(newItems, existing.slice(insertAt), tables[2]);
         buildCategoryTabs();
         filter.addEventListener('click', function (event) {
             var tab = event.target.closest('li[data-category]');
