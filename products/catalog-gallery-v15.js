@@ -107,6 +107,9 @@
 
     var catalogGroups={'HOME LIGHTING':['NIGHT LIGHT','CEILING LIGHT'],'OUTDOOR LIGHTING':['CAMPING LIGHT','LED FLASH']};
     function primaryCategory(product){var model=(product.model||product.id||'').toUpperCase();return model==='RHF3'?'LED FLASH':model==='RHT1'?'OUTDOOR LIGHTING':product.category;}
+    // Products with an existing reviewed horizontal feature graphic.
+    var releaseFeatureModels=new Set(['RH38MINI','RHG3','RHE3S','RHC3PRO','BRN203','BRN102','BRN609','BRN607','BRN-S042','BRC401']);
+    function hasReleaseFeature(p){return releaseFeatureModels.has(String(p.model||p.id||'').toUpperCase());}
     var siliconeSeries = new URLSearchParams(window.location.search).get('series') === 'silicone-tap-lights'; function filteredProducts() {
         return products.filter(function (product) {
             if (!product.id || !product.image) return false;
@@ -119,7 +122,7 @@
                 return words.length > 0 && (compact.indexOf(words.join('')) !== -1 || words.every(function (word) { return hay.indexOf(word) !== -1; }));
             }
             if (activeCategory === 'ALL PRODUCTS') return true;
-            if (activeCategory === 'NEW RELEASE') return product.is_new === '1';
+            if (activeCategory === 'NEW RELEASE') return product.is_new === '1' && hasReleaseFeature(product);
             var actual=primaryCategory(product);return actual===activeCategory||Boolean(catalogGroups[activeCategory]&&catalogGroups[activeCategory].includes(actual));
         });
     }
@@ -132,7 +135,7 @@
             if (categories.indexOf(product.category) === -1) categories.push(product.category);
         });
 
-        var hasNewProducts = products.some(function (p) { return p.id && p.image && p.is_new === '1' && (!p.enabled || p.enabled === '1'); });
+        var hasNewProducts = products.some(function (p) { return p.id && p.image && p.is_new === '1' && hasReleaseFeature(p) && (!p.enabled || p.enabled === '1'); });
         var requested = new URLSearchParams(window.location.search).get('category');
         var categoryBySlug = {'camping-light': 'CAMPING LIGHT', 'night-lamp': 'NIGHT LIGHT',
             'ceiling-lamp': 'CEILING LIGHT', 'led-light-source': 'LED LIGHT SOURCE', 'led-flash': 'LED FLASH', 'home-lighting': 'HOME LIGHTING', 'outdoor-lighting':'OUTDOOR LIGHTING'};
