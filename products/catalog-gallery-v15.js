@@ -141,7 +141,7 @@
         var tabNames = (hasNewProducts ? ['NEW RELEASE'] : []).concat(categories);
         tabNames.forEach(function (category) {
             var tab = document.createElement('li');
-            tab.textContent = category === 'CEILING LIGHT' ? 'CEILING LAMP' : category === 'NIGHT LIGHT' ? 'NIGHT LAMP' : category === 'LED LIGHT SOURCE' ? 'LED SOURCE' : category;
+            tab.textContent = category === 'CEILING LIGHT' ? 'CEILING LAMP' : category === 'NIGHT LIGHT' ? 'NIGHT LAMP' : category === 'LED LIGHT SOURCE' ? 'LED Sources' : category;
             tab.dataset.category = category;
             tab.tabIndex = 0;
             tab.setAttribute('role', 'button');
