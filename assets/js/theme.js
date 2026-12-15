@@ -135,7 +135,7 @@
 /* Product header uses only top-level groups; subcategories live in the catalog. */
 (function () {
     'use strict';
-    var groups=[['led-light-source','LED SOURCES'],['home-lighting','HOME LIGHTING'],['outdoor-lighting','OUTDOOR LIGHTING']];
+    var groups=[['led-light-source','LED SOURCES'],['home-lighting','HOME LIGHTING'],['outdoor-lighting','OUTDOOR LIGHTING'],['solar-lights','SOLAR LIGHTS']];
     document.querySelectorAll('.catalog-menu ul.catalog-options').forEach(function(menu){
         var items=groups.map(function(group){var li=document.createElement('li'),a=document.createElement('a');a.href='/products/?category='+group[0];a.textContent=group[1];li.append(a);return li;});
         menu.replaceChildren.apply(menu,items);
