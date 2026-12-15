@@ -224,7 +224,7 @@ button,input,select,textarea { font-family:inherit; }
 .catalog-mobile .catalog-link-group .catalog-menu > summary { padding:0; margin:0; }
 
 .catalog-subseries { margin:0 0 .3rem .9rem; padding:0 0 0 .45rem; list-style:none; border-left:1px solid #b9c9be; }
-.catalog-subseries a { font-size:.91em; }
+.catalog-subseries a { font-size:.91em; } header .catalog-menu .catalog-options .catalog-subseries { display:none !important; } .trading-main-menu .catalog-menu .catalog-options .catalog-subseries, .catalog-mobile .catalog-menu .catalog-options .catalog-subseries { display:none !important; }
 
 /* Keep phone menus inside the viewport without changing desktop navigation. */
 @media (max-width:991px) {
