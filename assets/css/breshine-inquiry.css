@@ -81,7 +81,7 @@
 .br-model-number { color:var(--br-accent); font-size:1.45rem; font-weight:750; letter-spacing:.035em; }
 .br-model-name { margin-top:.3rem; color:var(--br-sub); font-size:.95rem; font-weight:600; }
 
-/* Shared website footer */ @media (min-width:992px) { .br-product-detail .witrfm_area .footer-bottom { padding-top:14px; } }
+body.br-product-detail .br-detail .br-kicker { display:none; } /* Shared website footer */ @media (min-width:992px) { .br-product-detail .witrfm_area .footer-bottom { padding-top:14px; } }
 .br-footer-grid { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1px 24px; color:#fff; }
 .br-footer-grid p,.br-footer-grid address { margin:0; }
 .br-footer-logo { grid-area:1/1; justify-self:start; }
