@@ -322,9 +322,9 @@ button,input,select,textarea { font-family:inherit; }
   .witrfm_area .footer-bottom { padding-block:7px; }
 }
 
-/* Shared mobile type scale; use smaller labels without shrinking input text. */
+@media (min-width:992px) { html { scrollbar-gutter:stable; } :root body .witrfm_area .footer-bottom { padding-block:14px; } } @media (min-width:768px) { body.br-catalog-page {overflow-x:clip;} body.br-catalog-page .br-catalog-bar {position:relative;} body.br-catalog-page .br-catalog-bar::after {content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100vw;height:1px;background:#03a9f4;pointer-events:none;} :root body.br-catalog-page .br-catalog-bar:has(li.current_menu_item:not([data-category="NEW RELEASE"]))::after {position:static;grid-area:3/1/4/3;justify-self:center;align-self:end;transform:none;} } /* Shared mobile type scale; use smaller labels without shrinking input text. */
 @media (max-width:767px) {
-  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; } @media (min-width:992px) { html { scrollbar-gutter:stable; } :root body .witrfm_area .footer-bottom { padding-block:14px; } }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   body { --br-mobile-title:26px; --br-mobile-section:19px; --br-mobile-body:14px; --br-mobile-label:12px; }
   body :is(main, .mobile_logo_area, .br-footer-grid),
   body :is(main h1,main h2,main h3,main h4) { font-family:var(--br-font); }
