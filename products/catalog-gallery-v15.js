@@ -105,10 +105,10 @@
         return escapeHtml(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function filteredProducts() {
+    var siliconeSeries = new URLSearchParams(window.location.search).get('series') === 'silicone-tap-lights'; function filteredProducts() {
         return products.filter(function (product) {
             if (!product.id || !product.image) return false;
-            if (product.enabled && product.enabled !== '1') return false;
+            if (product.enabled && product.enabled !== '1') return false; if (siliconeSeries && !/^BRN-S04[1-7]$/i.test(product.model || product.id)) return false;
             if (activeQuery) {
                 var raw = [product.id, product.model, product.name, product.specs, product.category].join(' ');
                 var words = normalizeSearch(activeQuery).split(' ').filter(Boolean);
@@ -210,7 +210,7 @@
         });
         activeQuery = '';
         var clean = new URL(window.location.href);
-        clean.searchParams.delete('q');
+        clean.searchParams.delete('q'); clean.searchParams.delete('series'); siliconeSeries = false;
         var slugs = {'CAMPING LIGHT':'camping-light','NIGHT LIGHT':'night-lamp','CEILING LIGHT':'ceiling-lamp','LED LIGHT SOURCE':'led-light-source','LED FLASH':'led-flash'};
         if (slugs[category]) clean.searchParams.set('category', slugs[category]);
         else clean.searchParams.delete('category');
