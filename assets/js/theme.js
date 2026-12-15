@@ -137,13 +137,13 @@
     'use strict';
     var paths = [
         ['ceiling-lamp', 'CEILING LAMP'],
-        ['led-light-source', 'LED SOURCE'],
+        ['led-light-source', 'LED Sources'],
         ['led-flash', 'LED FLASH']
     ];
     document.querySelectorAll('.catalog-menu ul.catalog-options').forEach(function (menu) {
         paths.forEach(function (entry) {
             var href = '/products/?category=' + entry[0];
-            if (menu.querySelector('a[href="' + href + '"]')) return;
+            var existing = menu.querySelector('a[href="' + href + '"]'); if (existing) { if (entry[0] === 'led-light-source') existing.textContent = entry[1]; return; }
             var li = document.createElement('li');
             var link = document.createElement('a');
             link.href = href;
