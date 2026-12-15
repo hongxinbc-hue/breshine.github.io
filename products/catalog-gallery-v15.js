@@ -187,10 +187,10 @@
         var columns=desktopCategory.matches?4:(window.matchMedia('(min-width:768px)').matches?3:2);
         var layout=columns+':'+displayLimit;
         if(primaryOrder&&primaryOrderCategory===activeCategory&&primaryOrderLayout===layout)return primaryOrder;
+        function rowCategory(p){var model=String(p.model||p.id||'').toUpperCase();return activeCategory==='HOME LIGHTING'&&/^BRN-S04[1-7]$/.test(model)?'SILICONE NIGHT LIGHTS':primaryCategory(p);}
         var buckets=new Map();
         shuffleForCatalog(items.slice()).forEach(function(p){
-            var key=primaryCategory(p), model=String(p.model||p.id||'').toUpperCase();
-            if(activeCategory==='HOME LIGHTING'&&/^BRN-S04[1-7]$/.test(model))key='SILICONE NIGHT LIGHTS';
+            var key=rowCategory(p);
             if(!buckets.has(key))buckets.set(key,[]);
             buckets.get(key).push(p);
         });
@@ -205,6 +205,21 @@
                 row.push(buckets.get(key).pop());
             }
             out=out.concat(shuffleForCatalog(row));
+        }
+        // Spread each chosen page's products evenly among its actual rows.
+        for(var offset=0;offset<out.length;offset+=displayLimit){
+            var page=out.slice(offset,offset+displayLimit), groups=new Map(), rows=[];
+            page.forEach(function(p){var key=rowCategory(p);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);});
+            for(var index=0;index<page.length;index+=columns)rows.push({limit:Math.min(columns,page.length-index),items:[],counts:new Map()});
+            Array.from(groups).sort(function(a,b){return b[1].length-a[1].length;}).forEach(function(entry){
+                var key=entry[0];entry[1].forEach(function(product){
+                    var available=shuffleForCatalog(rows.filter(function(row){return row.items.length<row.limit;}));
+                    available.sort(function(a,b){return (a.counts.get(key)||0)-(b.counts.get(key)||0)||a.items.length-b.items.length;});
+                    var target=available[0];target.items.push(product);target.counts.set(key,(target.counts.get(key)||0)+1);
+                });
+            });
+            var mixed=[];rows.forEach(function(row){mixed=mixed.concat(shuffleForCatalog(row.items));});
+            for(var n=0;n<mixed.length;n++)out[offset+n]=mixed[n];
         }
         primaryOrderCategory=activeCategory;primaryOrderLayout=layout;primaryOrder=out;
         return out;
