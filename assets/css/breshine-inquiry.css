@@ -352,3 +352,13 @@ button,input,select,textarea { font-family:inherit; }
   body.br-catalog-page #br-search-status { font-size:var(--br-mobile-label); }
   body #scrollUp { display:none!important; }
 }
+/* Keep desktop header labels clean; retain the accessible Products menu. */
+@media(min-width:992px){
+  .trading-main-menu .trading_menu .menu-item-has-children > a[href$="index.html"]::after,
+  .trading-main-menu .trading_menu .menu-item-has-children > a[href$="contact/"]::after,
+  .trading-main-menu .trading_menu .menu-item-has-children > a[href$="contact.html"]::after,
+  .trading-main-menu .trading_menu .menu-item-has-children > a[href="/"]::after{content:none!important}
+  .trading-main-menu .catalog-link-group .catalog-menu > summary::after{content:"+";font-family:inherit!important;font-size:14px;line-height:13px;text-align:center;opacity:0}
+  .trading-main-menu .catalog-link-group:is(:hover,:focus-within) .catalog-menu > summary::after,.trading-main-menu .catalog-menu[open] > summary::after{opacity:1}
+  .trading-main-menu .catalog-menu[open] > summary::after{content:"−"}
+}
