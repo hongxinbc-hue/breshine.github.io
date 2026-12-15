@@ -132,28 +132,15 @@
 })();
 
 
-/* Extend shared product menus on pages without static category links. */
+/* Product header uses only top-level groups; subcategories live in the catalog. */
 (function () {
     'use strict';
-    var paths = [
-        ['ceiling-lamp', 'CEILING LAMP'],
-        ['led-light-source', 'LED Sources'],
-        ['led-flash', 'LED FLASH']
-    ];
-    document.querySelectorAll('.catalog-menu ul.catalog-options').forEach(function (menu) {
-        paths.forEach(function (entry) {
-            var href = '/products/?category=' + entry[0];
-            var existing = menu.querySelector('a[href="' + href + '"]'); if (existing) { if (entry[0] === 'led-light-source') existing.textContent = entry[1]; return; }
-            var li = document.createElement('li');
-            var link = document.createElement('a');
-            link.href = href;
-            link.textContent = entry[1];
-            li.appendChild(link);
-            menu.appendChild(li);
-        });
+    var groups=[['led-light-source','LED Sources'],['home-lighting','Home Lighting'],['outdoor-lighting','Outdoor Lighting']];
+    document.querySelectorAll('.catalog-menu ul.catalog-options').forEach(function(menu){
+        var items=groups.map(function(group){var li=document.createElement('li'),a=document.createElement('a');a.href='/products/?category='+group[0];a.textContent=group[1];li.append(a);return li;});
+        menu.replaceChildren.apply(menu,items);
     });
 }());
-
 
 /* Close the Products disclosure without swallowing the click below it. */
 (function () {
