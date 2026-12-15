@@ -6,7 +6,7 @@
     var grid = document.getElementById('em_load');
     var bar = document.querySelector('.br-catalog-bar');
     var filter = document.getElementById('filter');
-    var displayLimit = 9;
+    var desktopCategory = window.matchMedia("(min-width:992px)"); var displayLimit = 9; desktopCategory.addEventListener("change", function () { activePage = 1; if (products.length) render(); });
     var activePage = 1;
     var pager = document.getElementById('br-catalog-pager');
     var prevPage = document.getElementById('br-catalog-previous');
@@ -171,7 +171,7 @@
     }
 
     function render() {
-        var matches = filteredProducts();
+        displayLimit = desktopCategory.matches && activeCategory !== "NEW RELEASE" && activeCategory !== "ALL PRODUCTS" ? 12 : 9; var matches = filteredProducts();
         var totalPages = Math.max(1, Math.ceil(matches.length / displayLimit));
         activePage = Math.min(Math.max(1, activePage), totalPages);
         var start = (activePage - 1) * displayLimit;
