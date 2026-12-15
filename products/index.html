@@ -155,16 +155,6 @@ body.br-catalog-page #filter > li.br-primary-category,.br-category-top a:is([dat
 :root body.br-catalog-page .br-catalog-related .br-related-controls button{display:grid;place-items:center;min-width:34px;min-height:30px;padding:0 8px;border:0;border-radius:4px;background:#03a9f4;color:#fff;font-family:inherit;font-size:28px;font-weight:700;line-height:1}
 :root body.br-catalog-page .br-catalog-related .br-related-controls button:not(:disabled):hover{background:#007eae}
 
-/* On desktop, the full category rail opens on New Release. Elsewhere its tabs stack behind the release tab. */
-@media(min-width:768px){
-  :root body.br-catalog-page .br-catalog-bar:has(#filter > li.current_menu_item:not([data-category="NEW RELEASE"])) .br-category-top{position:relative;isolation:isolate}
-  :root body.br-catalog-page .br-catalog-bar:has(#filter > li.current_menu_item:not([data-category="NEW RELEASE"])) .br-category-top > a:not([data-category="NEW RELEASE"]){display:none}
-  :root body.br-catalog-page .br-catalog-bar:has(#filter > li.current_menu_item:not([data-category="NEW RELEASE"])) .br-category-top > a[data-category="NEW RELEASE"]{position:relative;z-index:2}
-  :root body.br-catalog-page .br-catalog-bar:has(#filter > li.current_menu_item:not([data-category="NEW RELEASE"])) .br-category-top::before,
-  :root body.br-catalog-page .br-catalog-bar:has(#filter > li.current_menu_item:not([data-category="NEW RELEASE"])) .br-category-top::after{content:"";position:absolute;bottom:1px;width:123px;border:1px solid #c9d7df;border-bottom:0;border-radius:9px 0 0 0;clip-path:url(#br-rounded-folder-tab);pointer-events:none}
-  :root body.br-catalog-page .br-catalog-bar:has(#filter > li.current_menu_item:not([data-category="NEW RELEASE"])) .br-category-top::before{left:28px;height:calc(100% - 3px);background:#e1eaf0;z-index:1}
-  :root body.br-catalog-page .br-catalog-bar:has(#filter > li.current_menu_item:not([data-category="NEW RELEASE"])) .br-category-top::after{left:44px;height:calc(100% - 6px);background:#d2e0e8;z-index:0}
-}
 </style>
    <meta property="og:type" content="website">
    <meta property="og:site_name" content="BRESHINE">
