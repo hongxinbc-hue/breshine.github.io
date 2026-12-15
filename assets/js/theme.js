@@ -206,3 +206,15 @@ document.querySelectorAll('main .br-product-qr').forEach(function(node){node.rem
     document.addEventListener('keydown',function(e){if(ball.open&&e.key==='Escape'){ball.open=false;trigger.focus();}});
     menu.addEventListener('click',function(e){if(e.target.closest('a[href]'))ball.open=false;});
 }());
+/* Standalone detail pages use the same product category heading as the catalog detail. */
+(function(){
+    if(window.parent!==window)return;
+    var main=document.querySelector('main.br-detail'),inquiry=main&&main.querySelector('.br-actions a[href*="product="]');
+    if(!main||!inquiry||!location.pathname.startsWith('/products/'))return;
+    var model=new URL(inquiry.href,location.href).searchParams.get('product');if(!model)return;
+    var key=model.toUpperCase(),info=/^BRN-S04[1-7]$/.test(key)?['SILICONE NIGHT LIGHTS','night-lamp&series=silicone-tap-lights']:/^BRN/.test(key)?['NIGHT LIGHTS','night-lamp']:/^BRC/.test(key)?['CEILING LIGHTS','ceiling-lamp']:key==='RHT1'?['HEADLAMPS','headlamps']:key==='RHF3'?['FLASHLIGHTS','led-flash']:/^RH/.test(key)?['CAMPING LIGHTS','camping-light']:null;
+    if(!info)return;
+    var style=document.createElement('style');style.textContent='.br-standalone-detail-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;margin:10px auto 0;padding:7px 10px;border:1px solid #dce3e7;border-radius:6px;background:#fff;color:#000;font-size:13px;letter-spacing:.025em}.br-standalone-detail-bar .br-detail-back{flex:none;background:#03a9f4;color:#fff;border-radius:4px;padding:5px 8px;font-weight:700}.br-standalone-detail-bar .br-detail-back:hover{background:#007eae}.br-standalone-detail-bar .br-detail-back:focus-visible{outline:2px solid #036e9a;outline-offset:2px}';document.head.append(style);
+    var top=document.createElement('nav'),name=document.createElement('strong'),back=document.createElement('a');top.className='br-wrap br-standalone-detail-bar';top.setAttribute('aria-label','Product category');name.textContent=info[0]+' / '+model;back.className='br-detail-back';back.textContent='BACK';back.href='/products/?category='+info[1];top.append(name,back);main.prepend(top);
+    var crumbs=main.querySelector('.br-crumbs');if(crumbs)crumbs.hidden=true;
+}());
