@@ -373,3 +373,9 @@ button,input,select,textarea { font-family:inherit; }
   :root body .mobile_logo_area .catalog-mobile .catalog-options a{color:#223930}
   :root body .mobile_logo_area .catalog-mobile .catalog-options a:is(:hover,:focus-visible){color:#036e9a}
 }
+
+/* Keep the desktop Products disclosure arrow visible. */
+@media(min-width:992px){
+  .trading-main-menu .catalog-link-group .catalog-menu > summary::after{content:"\eac8";font-family:IcoFont!important;font-size:13px;line-height:13px;text-align:center;opacity:1}
+  .trading-main-menu .catalog-link-group .catalog-menu[open] > summary::after{content:"\eac8";transform:rotate(180deg)}
+}
