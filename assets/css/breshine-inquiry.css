@@ -365,7 +365,8 @@ button,input,select,textarea { font-family:inherit; }
 /* Give the mobile logo and navigation row one solid header surface. */
 @media(max-width:991px){
   :root body .mobile_logo_area{background-color:#484848;color:#fff}
-  :root body .mobile_logo_area > a img[src$="/logo1.png"]{filter:brightness(0) invert(1)}
+  :root body .mobile_logo_area > a:has(> img[src$="/logo1.png"]){background:url("/assets/images/logo2.png") center / contain no-repeat}
+  :root body .mobile_logo_area > a > img[src$="/logo1.png"]{opacity:0}
   :root body .mobile_logo_area .catalog-mobile .catalog-link-group,
   :root body .mobile_logo_area .catalog-mobile > .catalog-mobile-contact,
   :root body .mobile_logo_area .catalog-mobile details.br-nav-search > summary{color:#fff}
