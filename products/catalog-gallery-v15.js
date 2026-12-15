@@ -183,6 +183,7 @@
         return items;
     }
     function topLevelOrder(items){
+        if(activeCategory==='NEW RELEASE')return shuffleForCatalog(items.slice()).slice(0,12);
         if(!catalogGroups[activeCategory]&&activeCategory!=='LED LIGHT SOURCE')return items;
         var columns=desktopCategory.matches?4:(window.matchMedia('(min-width:768px)').matches?3:2);
         var layout=columns+':'+displayLimit;
@@ -226,7 +227,7 @@
     }
     window.matchMedia('(min-width:768px)').addEventListener('change',function(){if(products.length&&!grid.hidden)render();});
  function render() {
-        displayLimit = desktopCategory.matches && activeCategory !== "NEW RELEASE" && activeCategory !== "ALL PRODUCTS" ? 12 : 9; var matches = topLevelOrder(filteredProducts());
+        displayLimit = activeCategory === "NEW RELEASE" || (desktopCategory.matches && activeCategory !== "ALL PRODUCTS") ? 12 : 9; var matches = topLevelOrder(filteredProducts());
         var totalPages = Math.max(1, Math.ceil(matches.length / displayLimit));
         activePage = Math.min(Math.max(1, activePage), totalPages);
         var start = (activePage - 1) * displayLimit;
